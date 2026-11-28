@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 3 · Parte 2 — Explora, descubre y protege</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --jungle:#0f4c3a; --jungle2:#16654d; --leaf:#3fa66b; --ocean:#0e7c8c; --sky:#d9f1f2;
+  --lava:#e2622b; --sun:#f4b63f; --sand:#fbf4e6; --ink:#17221d; --muted:#5d6b64;
+  --card:#ffffff; --line:#e4dccb; --ok:#2e9a5b; --bad:#d64545; --r:16px;
+  --shadow:0 2px 0 rgba(15,76,58,.08), 0 8px 24px rgba(15,76,58,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.6;font-size:16px}
+h1,h2,h3,.disp{font-family:'Bricolage Grotesque','Noto Sans KR',sans-serif;line-height:1.15;margin:0 0 .4em}
+h2{font-size:1.7rem;color:var(--jungle)} h3{font-size:1.15rem}
+p{margin:.3em 0 .8em}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit}
+.es{font-weight:700;color:var(--jungle)}
+.muted{color:var(--muted);font-size:.92rem}
+
+/* hero */
+header.hero{background:linear-gradient(160deg,var(--jungle) 0%,var(--jungle2) 55%,var(--ocean) 100%);color:#fff;position:relative;overflow:hidden;padding:34px 20px 70px}
+.hero .wrap{max-width:1100px;margin:0 auto;position:relative;z-index:2}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:99px;font-size:.85rem;margin-bottom:12px}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.02em}
+.hero h1 span{color:var(--sun)}
+.hero p{max-width:640px;opacity:.92}
+.hero svg.mount{position:absolute;bottom:-2px;left:0;width:100%;height:120px;z-index:1}
+
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:50;background:rgba(251,244,230,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.tabs .in{max-width:1100px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-weight:500;color:var(--ink);white-space:nowrap}
+nav.tabs button.on{background:var(--jungle);border-color:var(--jungle);color:#fff}
+.voicebar{max-width:1100px;margin:0 auto;padding:0 14px 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.voicebar select{max-width:240px;padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.voicebar input[type=range]{width:90px}
+
+main{max-width:1100px;margin:0 auto;padding:26px 16px 80px}
+section.view{display:none;animation:fade .25s ease}
+section.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--sky);color:var(--ocean)}
+.pill.lava{background:#fde5d9;color:var(--lava)} .pill.sun{background:#fdf0cf;color:#9a6a00} .pill.leaf{background:#dff2e6;color:var(--jungle)}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--jungle);color:#fff;transition:transform .1s, background .2s}
+.btn:hover{background:var(--jungle2)} .btn:active{transform:scale(.97)}
+.btn.alt{background:#fff;color:var(--jungle);border:1.5px solid var(--jungle)}
+.btn.lava{background:var(--lava)} .btn.ocean{background:var(--ocean)} .btn.sm{padding:6px 11px;font-size:.88rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spk{border:0;background:var(--sky);color:var(--ocean);border-radius:50%;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto;vertical-align:middle}
+.spk:hover{background:var(--ocean);color:#fff}
+.callout{border-left:5px solid var(--sun);background:#fffaf0;padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.callout.green{border-color:var(--leaf);background:#f1faf4}
+.callout.red{border-color:var(--lava);background:#fff4ee}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f6efe0;font-weight:700}
+.tblwrap{overflow-x:auto}
+.end{color:var(--lava);font-weight:800}
+
+/* home */
+.examcard{border-radius:var(--r);padding:20px;color:#fff;position:relative;overflow:hidden}
+.examcard.t2{background:linear-gradient(135deg,var(--ocean),#0b5d69)}
+.examcard.t3{background:linear-gradient(135deg,var(--lava),#b4431a)}
+.examcard h3{font-size:1.35rem}
+.examcard ul{margin:.4em 0 0;padding-left:1.1em}
+.prog{height:10px;background:#eee4d0;border-radius:99px;overflow:hidden}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--ocean));border-radius:99px;transition:width .4s}
+.todo{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.todo .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
+.todo.done .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.todo a{color:var(--ink);text-decoration:none;flex:1}
+.todo a:hover{color:var(--ocean)}
+
+/* regions */
+.regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.region{border-radius:var(--r);padding:18px;color:#fff;cursor:pointer;min-height:150px;position:relative;overflow:hidden;border:3px solid transparent;transition:transform .15s}
+.region:hover{transform:translateY(-3px)}
+.region.on{border-color:var(--sun)}
+.region .emo{font-size:2.4rem;line-height:1}
+.region h3{font-size:1.4rem;margin-top:8px}
+.r-sierra{background:linear-gradient(140deg,#5a6b3a,#2f3f22)}
+.r-costa{background:linear-gradient(140deg,#d08b2e,#b05f1b)}
+.r-oriente{background:linear-gradient(140deg,#1d7a45,#0d4a2a)}
+.r-gala{background:linear-gradient(140deg,#1586a0,#0b4f63)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#f3ecdc;border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:.9rem;cursor:pointer}
+.chip:hover{background:var(--sky);border-color:var(--ocean)}
+.chip.hit{background:#dff2e6;border-color:var(--leaf);color:var(--jungle);font-weight:700}
+.chip.miss{background:#fde8e8;border-color:var(--bad);color:var(--bad)}
+
+/* flashcards */
+.fc-wrap{perspective:1000px;max-width:440px;margin:10px auto}
+.fc{position:relative;height:220px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;box-shadow:var(--shadow)}
+.fc .front{background:#fff;border:2px solid var(--jungle)}
+.fc .back{background:var(--jungle);color:#fff;transform:rotateY(180deg)}
+.fc .big{font-size:2rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+.fc .emo{font-size:2.6rem}
+.cat-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cat-btns button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px}
+.cat-btns button.on{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+
+/* quiz */
+.q{padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff}
+.q .opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:8px}
+.opt{border:1.5px solid var(--line);background:#fffdf8;border-radius:12px;padding:10px 12px;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--ocean);background:#f2fbfb}
+.opt.right{background:#e1f5e8;border-color:var(--ok);color:#16613a;font-weight:700}
+.opt.wrong{background:#fde8e8;border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:8px;font-size:.93rem}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.tf{display:flex;gap:8px}
+.tf button{min-width:72px}
+.score{font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:800;color:var(--jungle)}
+
+/* drill */
+.drill{text-align:center;padding:26px 16px}
+.drill .verb{font-size:2.4rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:var(--jungle)}
+.drill .person{font-size:1.25rem;margin:4px 0 14px}
+.drill input{font-size:1.5rem;padding:10px 14px;border-radius:12px;border:2px solid var(--line);width:min(320px,100%);text-align:center}
+.drill input:focus{outline:none;border-color:var(--ocean)}
+.acc{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.acc button{border:1px solid var(--line);background:#fff;border-radius:8px;width:38px;height:36px;font-weight:700}
+.streak{font-size:.95rem;color:var(--muted)}
+.modes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.modes button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:.9rem}
+.modes button.on{background:var(--lava);border-color:var(--lava);color:#fff}
+
+/* ordering */
+.ord-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;cursor:pointer}
+.ord-item .n{width:26px;height:26px;border-radius:50%;background:#eee4d0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex:0 0 auto}
+.ord-item.picked{opacity:.4;cursor:default}
+.ord-slot .ord-item{cursor:default;border-color:var(--ocean)}
+.ord-slot .ord-item .n{background:var(--ocean);color:#fff}
+
+/* listening */
+.story-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.story-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-weight:700}
+.story-tabs button.on{border-color:var(--ocean);background:var(--ocean);color:#fff}
+.player{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--ocean),var(--jungle));color:#fff;border-radius:16px;padding:16px;flex-wrap:wrap}
+.player .bigplay{width:60px;height:60px;border-radius:50%;border:0;background:var(--sun);color:var(--ink);font-size:24px}
+.transcript{background:#fffaf0;border:1px dashed var(--sun);border-radius:12px;padding:14px;margin-top:12px;display:none}
+.transcript.on{display:block}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;background:#fffdf8}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--ocean)}
+input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fffdf8}
+mark.pv{background:#ffe7a8;border-radius:4px;padding:0 2px}
+mark.pi{background:#ffc9b3;border-radius:4px;padding:0 2px}
+mark.vc{background:#cdeedd;border-radius:4px;padding:0 2px}
+mark.cn{background:#d3e9fb;border-radius:4px;padding:0 2px}
+.legend span{display:inline-block;margin-right:10px;font-size:.85rem}
+
+/* speaking planner */
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.steps button{flex:1 1 150px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px;font-weight:700;text-align:left}
+.steps button small{display:block;font-weight:400;color:var(--muted)}
+.steps button.on{border-color:var(--lava);background:#fff4ee}
+.trip-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.trip-opts button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px;font-size:.95rem}
+.trip-opts button .e{font-size:1.8rem;display:block}
+.trip-opts button.on{border-color:var(--lava);background:#fff4ee}
+.planner{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+@media(max-width:880px){.planner{grid-template-columns:1fr}}
+.slide-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.slide-card .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.slide-card .num{width:34px;height:34px;border-radius:10px;background:var(--lava);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+.slide-card .qhint{font-size:.9rem;color:var(--muted)}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.starters button{border:1px dashed var(--ocean);background:#f2fbfb;color:var(--ocean);border-radius:8px;padding:3px 9px;font-size:.85rem}
+.photos{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.photos img{width:74px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.photos .ph{position:relative}
+.photos .ph button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:11px;line-height:1}
+.filelbl{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:.88rem;cursor:pointer;background:#fffdf8}
+.filelbl input{display:none}
+.warn{color:var(--lava);font-size:.85rem;font-weight:700}
+.checker{position:sticky;top:70px}
+.meter{margin-bottom:10px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:.9rem;font-weight:500}
+.meter .prog>i{background:linear-gradient(90deg,var(--sun),var(--lava))}
+.meter.full .prog>i{background:linear-gradient(90deg,var(--leaf),var(--ok))}
+.clist div{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:.92rem}
+.clist .b{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px}
+.clist .ok .b{background:var(--ok);border-color:var(--ok);color:#fff}
+.found{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.found span{font-size:.78rem;padding:1px 7px;border-radius:99px;background:#ffe7a8}
+.found span.i{background:#ffc9b3}
+
+/* rehearsal overlay */
+#stage{position:fixed;inset:0;background:#0c1712;z-index:200;display:none;flex-direction:column;color:#fff}
+#stage.on{display:flex}
+#stage .top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:10px;flex-wrap:wrap}
+#stage .timer{font-family:'Bricolage Grotesque',sans-serif;font-size:2rem;font-weight:800;color:var(--sun)}
+#stage .timer.over{color:#ff7a7a}
+#stage .slide{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 18px}
+#stage .sl{width:min(960px,100%);aspect-ratio:16/9;background:linear-gradient(150deg,var(--jungle),var(--ocean));border-radius:18px;padding:5% 6%;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#stage .sl h2{color:#fff;font-size:clamp(1.4rem,3.6vw,2.8rem)}
+#stage .sl .kw{font-size:clamp(1rem,2.4vw,1.7rem);color:var(--sun);font-weight:700}
+#stage .sl .imgs{display:flex;gap:10px;margin-top:4%;height:45%}
+#stage .sl .imgs img{height:100%;flex:1;object-fit:cover;border-radius:12px;min-width:0}
+#stage .bot{display:flex;justify-content:center;gap:10px;padding:14px;flex-wrap:wrap}
+#stage .live{max-width:960px;margin:0 auto;font-size:.9rem;color:#bfe6d5;min-height:1.4em;padding:0 18px;text-align:center}
+#stage .qbox{text-align:center;max-width:760px}
+#stage .qbox .qq{font-size:clamp(1.6rem,4vw,2.6rem);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;margin:14px 0}
+
+/* rubric */
+.rub td button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;font-size:.82rem;text-align:left;width:100%;height:100%}
+.rub td button.on{background:var(--jungle);border-color:var(--jungle);color:#fff}
+
+/* recycling */
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.bin{border:0;border-radius:14px 14px 20px 20px;padding:16px 8px;color:#fff;font-weight:800;min-height:110px}
+.bin .e{font-size:1.8rem;display:block}
+.b-pl{background:#e8b10e;color:#3a2c00}.b-vi{background:#2f8f4e}.b-pa{background:#2c6fb5}.b-pi{background:#c83b3b}
+.item-now{font-size:1.6rem;font-weight:800;text-align:center;padding:16px;background:#fff;border:2px dashed var(--ocean);border-radius:16px}
+
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px 40px}
+.hide{display:none!important}
+@media(max-width:600px){h2{font-size:1.4rem}.card{padding:15px}.drill .verb{font-size:2rem}}
+@media print{nav,header,.voicebar,#stage,footer{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">Español 2 · Entre culturas 2 · Unidad 3 · Parte 2</div>
+    <h1>Explora, descubre<br>y <span>protege</span> 🌋🐢</h1>
+    <p>에콰도르의 4개 지역(la Sierra, la Costa, el Oriente, las Galápagos)과 자연 활동, 그리고 <b>과거형(pretérito)</b>으로 여행 이야기하기. Test II(듣기·쓰기)와 Test III(말하기) 시험을 이 사이트 하나로 준비해요.</p>
+  </div>
+  <svg class="mount" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 L0 80 L140 40 L230 75 L360 10 L420 38 L470 25 L600 85 L720 50 L800 70 L930 20 L1030 70 L1120 55 L1200 75 L1200 120Z" fill="#fbf4e6"/>
+    <path d="M345 18 L360 10 L378 20 L368 24 L360 19 L352 25Z" fill="#fff" opacity=".9"/>
+    <path d="M915 28 L930 20 L947 30 L937 33 L930 28 L922 34Z" fill="#fff" opacity=".9"/>
+  </svg>
+</header>
+
+<nav class="tabs" aria-label="섹션">
+  <div class="in" id="navIn"></div>
+  <div class="voicebar">🔊 음성 <select id="voiceSel" aria-label="음성 선택"></select>
+    속도 <input type="range" id="rate" min="0.6" max="1.2" step="0.05" value="0.9" aria-label="말하기 속도"><span id="rateV">0.9</span>
+  </div>
+</nav>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="grid g2">
+    <div class="examcard t2">
+      <span class="pill" style="background:rgba(255,255,255,.2);color:#fff">TEST II</span>
+      <h3 style="margin-top:8px">🎧 Listening &amp; ✍️ Writing</h3>
+      <ul>
+        <li>환경 보호 활동에 대한 <b>짧은 과거형 이야기</b> 듣기</li>
+        <li><b>참(V) / 거짓(F)</b> 고르기</li>
+        <li>단원 어휘와 <b>연결어</b>를 써서 과거형으로 답 쓰기</li>
+      </ul>
+    </div>
+    <div class="examcard t3">
+      <span class="pill" style="background:rgba(255,255,255,.2);color:#fff">TEST III</span>
+      <h3 style="margin-top:8px">🎤 Speaking — Mi viaje más especial</h3>
+      <ul>
+        <li>사진 PPT 6장으로 <b>2분 발표</b> (읽지 않고!)</li>
+        <li>과거형 동사 8개+, 불규칙 3개+, yo·él/ella/ellos·nosotros</li>
+        <li>선생님의 <b>깜짝 질문 2개</b>에 답하기 (1분)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="row" style="justify-content:space-between">
+      <h3 style="margin:0">📋 나의 준비 현황</h3>
+      <span class="muted" id="progTxt"></span>
+    </div>
+    <div class="prog" style="margin:10px 0 6px"><i id="progBar" style="width:0"></i></div>
+    <div id="todoList"></div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 시험에서 할 수 있어야 하는 것 (Evaluation Objectives)</h3>
+    <div class="grid g2">
+      <div class="callout green"><b>이해하기</b> — 에콰도르 자연 여행에 관한 편지·이메일·짧은 글에서 <b>중심 생각, 세부 정보, 사건 순서</b> 찾기</div>
+      <div class="callout green"><b>장소·동물 묘사하기</b> — 에콰도르의 지역, 자연 장소, 동물을 알고, 각 장소에서 <b>무엇을 볼 수 있고 할 수 있는지</b> 말하기</div>
+      <div class="callout green"><b>과거 여행 이야기하기</b> — 규칙동사와 <b>ser, ir, hacer, tener, estar</b> 등의 pretérito로 나와 다른 사람이 한 일 말하기</div>
+      <div class="callout green"><b>생각 연결하기</b> — <b>primero, luego, después, por último, porque, por eso…</b> 연결어로 사건 순서 정하고 생각 잇기</div>
+    </div>
+    <div class="callout"><b>💡 잊지 마세요!</b> 언어 학습은 쌓이는 것이에요. 시험에는 Unit 3의 새 내용뿐 아니라 <b>Spanish 1과 이전 단원의 어휘·기초 문법</b>도 나와요.</div>
+  </div>
+</section>
+
+<!-- ECUADOR -->
+<section class="view" id="v-ecuador">
+  <h2>🇪🇨 Ecuador: 4 regiones</h2>
+  <p>지역 카드를 눌러 보세요. 각 지역에서 <b>무엇을 볼 수 있고(¿Qué se puede ver?)</b>, <b>무엇을 할 수 있는지(¿Qué se puede hacer?)</b> 알아봐요. 단어를 누르면 발음을 들을 수 있어요.</p>
+  <div class="regions" id="regions"></div>
+  <div class="card" id="regionDetail" style="margin-top:16px"></div>
+  <div class="card">
+    <h3>🧩 어느 지역일까? (¿En qué región…?)</h3>
+    <p class="muted">설명을 읽고 알맞은 지역을 고르세요.</p>
+    <div id="regionQuiz"></div>
+  </div>
+</section>
+
+<!-- VOCAB -->
+<section class="view" id="v-vocab">
+  <h2>📚 Vocabulario de la unidad</h2>
+  <div class="card">
+    <h3>🃏 플래시카드</h3>
+    <div class="cat-btns" id="vocCats"></div>
+    <div class="fc-wrap"><div class="fc" id="fc"><div class="face front"><div class="emo" id="fcEmo"></div><div class="big" id="fcEs"></div><div class="muted">눌러서 뜻 보기</div></div><div class="face back"><div class="big" id="fcKo" style="font-size:1.6rem"></div><div id="fcEs2" style="opacity:.8;margin-top:6px"></div></div></div></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn alt sm" id="fcPrev">◀ 이전</button>
+      <button class="spk" id="fcSpk" title="듣기">🔊</button>
+      <span class="muted" id="fcPos"></span>
+      <button class="btn alt sm" id="fcNext">다음 ▶</button>
+      <button class="btn alt sm" id="fcShuf">🔀 섞기</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>📖 전체 단어 목록</h3>
+    <div id="vocList"></div>
+  </div>
+  <div class="card">
+    <h3>✅ 어휘 퀴즈 (10문제)</h3>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn sm" data-vq="es">스페인어 → 한국어</button>
+      <button class="btn sm ocean" data-vq="listen">🎧 듣고 고르기</button>
+      <button class="btn sm lava" data-vq="ko">한국어 → 스페인어</button>
+    </div>
+    <div id="vocQuiz"></div>
+  </div>
+  <div class="card">
+    <h3>♻️ ¡A reciclar! — 분리수거 게임</h3>
+    <p class="muted">물건을 알맞은 contenedor에 넣으세요. (Medio ambiente &amp; reciclaje 어휘)</p>
+    <div class="item-now" id="recItem"></div>
+    <div class="bins" id="recBins"></div>
+    <div class="fb" id="recFb" style="text-align:center"></div>
+  </div>
+</section>
+
+<!-- GRAMMAR -->
+<section class="view" id="v-gram">
+  <h2>⚙️ El pretérito — 과거형</h2>
+  <p>pretérito는 <b>과거에 한 번 일어나고 끝난 일</b>을 말할 때 써요. 예: <span class="es">Ayer visité el volcán.</span> (어제 나는 화산을 방문했다.)</p>
+  <div class="grid g2">
+    <div class="card">
+      <span class="pill leaf">1 · 규칙 -AR</span>
+      <h3 style="margin-top:8px">hablar → habl + <span class="end">é, aste, ó, amos, aron</span></h3>
+      <div id="tblAR"></div>
+      <div class="callout"><b>주의:</b> <span class="es">nosotros</span> 형태(hablamos)는 현재형과 같아요. <b>ayer, el verano pasado</b> 같은 시간 표현으로 과거임을 알 수 있어요. 그리고 <b>tilde(´)</b>가 의미를 바꿔요: <span class="es">hablo</span>(나는 말한다) vs <span class="es">habló</span>(그/그녀가 말했다)</div>
+    </div>
+    <div class="card">
+      <span class="pill">2 · 규칙 -ER / -IR</span>
+      <h3 style="margin-top:8px">comer / salir → com / sal + <span class="end">í, iste, ió, imos, ieron</span></h3>
+      <div id="tblER"></div>
+      <div class="callout">-ER과 -IR은 과거형 어미가 <b>똑같아요!</b> 한 번에 외우면 끝.</div>
+    </div>
+    <div class="card">
+      <span class="pill sun">3 · yo 철자 변화</span>
+      <h3 style="margin-top:8px">-car → <span class="end">qué</span> · -gar → <span class="end">gué</span> · -zar → <span class="end">cé</span></h3>
+      <p>소리를 지키려고 <b>yo 형태에서만</b> 철자가 바뀌어요. 나머지 인칭은 규칙대로!</p>
+      <div id="tblSp"></div>
+    </div>
+    <div class="card">
+      <span class="pill sun">4 · y 변화 (él / ellos)</span>
+      <h3 style="margin-top:8px">leer → le<span class="end">yó</span>, le<span class="end">yeron</span></h3>
+      <p>모음 사이의 i가 <b>y</b>로 바뀌어요: <span class="es">leer, oír, construir</span>.</p>
+      <div id="tblY"></div>
+    </div>
+  </div>
+  <div class="card">
+    <span class="pill lava">5 · 불규칙 동사</span>
+    <h3 style="margin-top:8px">불규칙 어미: <span class="end">-e, -iste, -o, -imos, -ieron</span> (tilde 없음!)</h3>
+    <div class="grid g3" style="margin:10px 0">
+      <div class="callout red"><b>ser = ir</b> → fui, fuiste, fue, fuimos, fueron<br><span class="muted">문맥으로 구별: Fui a Quito.(갔다) / Fue increíble.(~였다)</span></div>
+      <div class="callout red"><b>U 어간</b> → tener <b>tuv</b>-, estar <b>estuv</b>-, poder <b>pud</b>-, poner <b>pus</b>-, saber <b>sup</b>-, haber → <b>hubo</b></div>
+      <div class="callout red"><b>I 어간</b> → hacer <b>hic</b>- (él: <b>hizo</b>!), querer <b>quis</b>-, venir <b>vin</b>-</div>
+      <div class="callout red"><b>J 어간</b> → decir <b>dij</b>-, traer <b>traj</b>- <br><span class="muted">ellos: dij<b>eron</b>, traj<b>eron</b> (i 없음)</span></div>
+      <div class="callout red"><b>ver / dar</b> → vi, viste, vio, vimos, vieron / di, diste, dio, dimos, dieron <span class="muted">(tilde 없음)</span></div>
+    </div>
+    <label class="muted">동사를 골라 변화표 보기:</label>
+    <select id="irrSel" style="padding:6px 10px;border-radius:10px;border:1px solid var(--line);margin-left:6px"></select>
+    <div id="tblIrr" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <h3>🏋️ 동사 변화 트레이닝</h3>
+    <p class="muted">주어에 맞는 pretérito를 쓰고 Enter! tilde가 빠지면 "거의 맞음"으로 알려줘요.</p>
+    <div class="modes" id="drillModes"></div>
+    <div class="drill">
+      <div class="muted" id="drSent"></div>
+      <div class="verb" id="drVerb"></div>
+      <div class="person" id="drPer"></div>
+      <input type="text" id="drIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="정답 입력">
+      <div class="acc" id="accBtns"></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="drCheck">확인</button>
+        <button class="btn alt" id="drSkip">정답 보기</button>
+      </div>
+      <div class="fb" id="drFb"></div>
+      <div class="streak" id="drStreak"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECTORS -->
+<section class="view" id="v-conn">
+  <h2>🔗 Conectores, tiempo y preguntas</h2>
+  <div class="grid g2">
+    <div class="card"><h3>연결어 (Conectores)</h3><div id="connList"></div></div>
+    <div class="card"><h3>시간 표현 (Expresiones de tiempo)</h3><div id="timeList"></div></div>
+  </div>
+  <div class="card">
+    <h3>🧠 알맞은 연결어 고르기</h3>
+    <div id="connQuiz"></div>
+  </div>
+  <div class="card">
+    <h3>🔢 이야기 순서 맞추기</h3>
+    <p class="muted">문장을 <b>일어난 순서대로</b> 클릭하세요. 연결어와 시간 표현이 힌트예요!</p>
+    <div class="story-tabs" id="ordTabs"></div>
+    <div class="grid g2">
+      <div id="ordPool"></div>
+      <div class="ord-slot" id="ordSlot"><div class="muted">여기에 순서대로 쌓여요 ⬇️</div></div>
+    </div>
+    <div class="row"><button class="btn sm" id="ordCheck">확인</button><button class="btn alt sm" id="ordReset">다시</button></div>
+    <div class="fb" id="ordFb"></div>
+  </div>
+  <div class="card">
+    <h3>💬 유용한 질문 (Preguntas útiles)</h3>
+    <p class="muted">말하기 시험의 깜짝 질문도 이런 질문이에요. 듣고, 예시 답을 소리 내어 따라 해 보세요.</p>
+    <div id="usefulQ"></div>
+  </div>
+</section>
+
+<!-- TEST II -->
+<section class="view" id="v-t2">
+  <h2>🎧 Test II · Listening &amp; Writing</h2>
+  <div class="callout">시험처럼 <b>먼저 대본 없이 듣고</b> → V/F를 고르고 → 과거형으로 답을 쓰세요. 다 끝나면 대본을 열어 확인해요. 🔊 버튼은 여러 번 눌러도 돼요.</div>
+  <div class="story-tabs" id="stTabs"></div>
+  <div class="card" id="stBox"></div>
+
+  <h2 style="margin-top:28px">📧 Lectura · 이메일 읽기</h2>
+  <div class="card" id="readBox"></div>
+
+  <h2 style="margin-top:28px">✍️ Escritura · 쓰기 연습</h2>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div><span class="pill lava" id="wrTag">주제</span> <b id="wrPrompt"></b></div>
+      <button class="btn alt sm" id="wrNew">🔀 다른 주제</button>
+    </div>
+    <p class="muted" style="margin-top:8px">목표: 과거형 동사 5개 이상 · 연결어 3개 이상 · 시간 표현 1개 이상 · 단원 어휘 3개 이상</p>
+    <textarea id="wrText" rows="6" placeholder="Ejemplo: El fin de semana pasado, fui a la playa con mi familia. Primero, ..."></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="wrCheck">✨ 분석하기</button><button class="btn alt sm" id="wrModel">모범 답안 보기</button></div>
+    <div id="wrOut" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- TEST III -->
+<section class="view" id="v-t3">
+  <h2>🎤 Test III · Mi viaje más especial</h2>
+  <div class="steps" id="spSteps">
+    <button data-st="1" class="on">① 여행 고르기<small>Elige tu viaje</small></button>
+    <button data-st="2">② 슬라이드 6장 만들기<small>Haz tus diapositivas</small></button>
+    <button data-st="3">③ 리허설 &amp; 질문<small>Ensaya</small></button>
+    <button data-st="4">④ 루브릭 자가점검<small>Rúbrica (24 pts)</small></button>
+  </div>
+
+  <div id="st1">
+    <div class="card">
+      <h3>Step 1 · 내 인생에서 가장 의미 있었던 여행은?</h3>
+      <p class="muted">해변, 산, 캠핑, 조부모님 댁, 학교 여행, 해외 여행… 무엇이든 좋아요.</p>
+      <div class="trip-opts" id="tripOpts"></div>
+      <div style="margin-top:14px"><label><b>발표 제목</b></label><input type="text" id="tripTitle" placeholder="Mi viaje más especial: ..."></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" onclick="goStep(2)">다음: 슬라이드 만들기 ▶</button>
+        <button class="btn alt sm" id="loadEx">📝 예시 발표 불러오기</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🌟 예시 발표 듣기 (Modelo)</h3>
+      <p class="muted">노란색 = 규칙 과거형, 주황색 = 불규칙 과거형, 초록색 = 단원 어휘</p>
+      <div class="row"><button class="btn ocean sm" id="exPlay">▶ 전체 듣기</button><button class="btn alt sm" id="exStop">■ 멈춤</button></div>
+      <div id="exText" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <div id="st2" class="hide">
+    <div class="planner">
+      <div>
+        <div class="callout red"><b>슬라이드에는 사진과 키워드만!</b> 문단(paragraph)은 쓰지 마세요. 말할 내용은 아래 <b>"말할 내용(메모)"</b> 칸에 쓰면, PPT의 발표자 노트로 들어가요.</div>
+        <div id="slides"></div>
+        <div class="row">
+          <button class="btn lava" id="dlPPT">⬇️ PowerPoint(.pptx) 만들기</button>
+          <button class="btn alt sm" id="dlTxt">📄 발표 원고(.txt)</button>
+          <button class="btn alt sm" id="clrAll">🗑 모두 지우기</button>
+        </div>
+        <p class="muted">※ 사진은 이 브라우저에서만 잠시 보관돼요(새로고침하면 사라짐). 글은 자동 저장돼요.</p>
+      </div>
+      <aside class="card checker" id="checker"></aside>
+    </div>
+  </div>
+
+  <div id="st3" class="hide">
+    <div class="card">
+      <h3>🎬 리허설 모드</h3>
+      <p>실제 시험처럼 슬라이드를 넘기며 <b>2분 동안</b> 말해 보세요. 끝나면 선생님처럼 <b>깜짝 질문 2개</b>가 음성으로 나와요(각 30초).</p>
+      <div class="row">
+        <label class="row" style="gap:6px"><input type="checkbox" id="useMic"> 🎙️ 마이크로 내 말 받아쓰기 (Chrome 권장)</label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn lava" id="startReh">▶ 리허설 시작 (2:00 + 질문)</button><button class="btn alt" id="onlyQ">❓ 깜짝 질문만 연습</button></div>
+      <div id="rehResult" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <h3>❓ 깜짝 질문 은행</h3>
+      <p class="muted">모두 과거형으로 답해야 해요. 질문의 동사 형태(¿Qué <b>hiciste</b>?)를 yo 형태(<b>hice</b>)로 바꿔 답하는 게 핵심!</p>
+      <div id="qBank"></div>
+    </div>
+  </div>
+
+  <div id="st4" class="hide">
+    <div class="card">
+      <h3>📏 Oral Exam Rubric — 자가 점검</h3>
+      <p class="muted">각 항목에서 나에게 맞는 칸을 누르세요. (5개 항목 × 4점 = 20점 기준으로 계산돼요. 공식 총점 24점 환산은 선생님 기준을 따릅니다.)</p>
+      <div class="tblwrap"><table class="rub" id="rubric"></table></div>
+      <div class="row" style="margin-top:12px;justify-content:space-between"><span class="score" id="rubScore">0 / 20</span><span class="muted" id="rubTip"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULACRO -->
+<section class="view" id="v-sim">
+  <h2>🏁 Simulacro · 실전 모의 퀴즈</h2>
+  <p>문법·어휘·연결어·문화가 섞인 15문제. 매번 새로 섞여요.</p>
+  <div class="row"><button class="btn lava" id="simStart">새 모의고사 시작</button></div>
+  <div id="simBox" style="margin-top:14px"></div>
+</section>
+</main>
+
+<div id="stage">
+  <div class="top">
+    <div id="stTitle" style="font-weight:700"></div>
+    <div class="timer" id="stTimer">2:00</div>
+    <button class="btn alt sm" id="stClose">✕ 종료</button>
+  </div>
+  <div class="slide" id="stSlide"></div>
+  <div class="live" id="stLive"></div>
+  <div class="bot" id="stBot"></div>
+</div>
+
+<footer>Unidad 3 · Parte 2 — Explora, descubre y protege · 학습용 연습 사이트 · 다인에듀 후안샘</footer>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" defer></script>
+<script>
+/* ===================== DATA ===================== */
+const PERS = ['yo','tú','él / ella / usted','nosotros / nosotras','ellos / ellas / ustedes'];
+const SUBJ = [
+  ['yo'],['tú'],['él','ella','mi hermana','mi papá','Lucía','el guía'],
+  ['nosotros','mi familia y yo','mis amigos y yo'],['ellos','mis padres','mis amigos','los turistas']
+];
+const TIMEX = ['Ayer','El verano pasado','El fin de semana pasado','Al día siguiente','El último día','Por la noche','El año pasado','La semana pasada'];
+const AR_END = ['é','aste','ó','amos','aron'];
+const ER_END = ['í','iste','ió','imos','ieron'];
+
+const VERBS = [
+ // -AR regular
+ ['tomar','타다 / 마시다 / (햇볕을) 쬐다','ar'],['caminar','걷다','ar'],['nadar','수영하다','ar'],['volar','날다','ar'],['observar','관찰하다','ar'],
+ ['visitar','방문하다','ar'],['explorar','탐험하다','ar'],['participar','참여하다','ar'],['hablar','말하다','ar'],['pasear','산책하다, 돌아다니다','ar'],
+ ['alquilar','빌리다','ar'],['disfrutar','즐기다','ar'],['viajar','여행하다','ar'],['comprar','사다','ar'],['acampar','캠핑하다','ar'],
+ ['montar','타다','ar'],['reciclar','재활용하다','ar'],['separar','분리하다','ar'],['encontrar','찾다, 발견하다','ar'],
+ // spelling changes
+ ['practicar','연습하다, (운동을) 하다','sp'],['buscar','찾다','sp'],['sacar','(사진을) 찍다, 꺼내다','sp'],['pescar','낚시하다','sp'],['tocar','만지다, 연주하다','sp'],
+ ['jugar','놀다, 경기하다','sp'],['llegar','도착하다','sp'],['empezar','시작하다','sp'],['cruzar','건너다','sp'],['reutilizar','재사용하다','sp'],
+ // -ER/-IR regular
+ ['comer','먹다','er'],['escoger','고르다','er'],['devolver','돌려주다','er'],['recorrer','둘러보다, 돌아다니다','er'],['aprender','배우다','er'],
+ ['correr','달리다','er'],['conocer','(처음) 알게 되다, 가 보다','er'],['recoger','줍다','er'],['decidir','결정하다','er'],['descubrir','발견하다','er'],
+ ['salir','나가다, 출발하다','er'],['escribir','쓰다','er'],['permitir','허락하다','er'],['prohibir','금지하다','er'],
+ // y-change
+ ['leer','읽다','y'],['oír','듣다','y'],['construir','짓다, 만들다','y'],
+ // irregular
+ ['ser','~이다','irr'],['ir','가다','irr'],['hacer','하다, 만들다','irr'],['tener','가지다','irr'],['estar','있다, ~한 상태이다','irr'],
+ ['poder','~할 수 있다','irr'],['poner','놓다, 두다','irr'],['saber','알다','irr'],['haber','(hubo) ~이 있었다','irr'],['querer','원하다','irr'],
+ ['venir','오다','irr'],['decir','말하다','irr'],['ver','보다','irr'],['dar','주다','irr'],['traer','가져오다','irr']
+];
+const IRR = {
+ ser:['fui','fuiste','fue','fuimos','fueron'], ir:['fui','fuiste','fue','fuimos','fueron'],
+ hacer:['hice','hiciste','hizo','hicimos','hicieron'], tener:['tuve','tuviste','tuvo','tuvimos','tuvieron'],
+ estar:['estuve','estuviste','estuvo','estuvimos','estuvieron'], poder:['pude','pudiste','pudo','pudimos','pudieron'],
+ poner:['puse','pusiste','puso','pusimos','pusieron'], saber:['supe','supiste','supo','supimos','supieron'],
+ haber:[null,null,'hubo',null,null], querer:['quise','quisiste','quiso','quisimos','quisieron'],
+ venir:['vine','viniste','vino','vinimos','vinieron'], decir:['dije','dijiste','dijo','dijimos','dijeron'],
+ ver:['vi','viste','vio','vimos','vieron'], dar:['di','diste','dio','dimos','dieron'],
+ traer:['traje','trajiste','trajo','trajimos','trajeron'],
+ conducir:['conduje','condujiste','condujo','condujimos','condujeron'], andar:['anduve','anduviste','anduvo','anduvimos','anduvieron']
+};
+const YV = {
+ leer:['leí','leíste','leyó','leímos','leyeron'], oír:['oí','oíste','oyó','oímos','oyeron'],
+ construir:['construí','construiste','construyó','construimos','construyeron'], caer:['caí','caíste','cayó','caímos','cayeron']
+};
+// detection-only extra verbs (students often use them)
+const EXTRA_V = ['gustar','encantar','ayudar','cocinar','bailar','cantar','regresar','volver','subir','bajar','descansar','mirar','escuchar','limpiar','plantar','ganar','terminar','celebrar','llevar','pintar','cenar','desayunar','almorzar','beber','vivir','abrir','perder','preparar','dejar','entrar','enseñar','llamar','quedar','bañar','levantar','acostar','despertar','esquiar','escalar','cruzar','saltar','mandar','usar','explicar','tirar','cuidar','reducir','proteger','llover','nevar','ocurrir','sentar','asistir','compartir','subir','recibir','beber','vender','pasar','montar','tardar','durar','costar','gastar','esperar','preguntar','contestar','invitar','olvidar','probar','pagar','cambiar','trabajar','estudiar','lavar','dibujar','navegar','bucear'];
+const EXTRA_FORMS = {durmió:'dormir',durmieron:'dormir',dormí:'dormir',dormiste:'dormir',dormimos:'dormir',pidió:'pedir',pidieron:'pedir',pedí:'pedir',pedimos:'pedir',sintió:'sentir',sintieron:'sentir',sentí:'sentir',divirtió:'divertir',divirtieron:'divertir',divertí:'divertir',divertimos:'divertir',convirtió:'convertir',convertí:'convertir',prefirió:'preferir',preferí:'preferir',murió:'morir',siguió:'seguir',seguimos:'seguir',seguí:'seguir',vistió:'vestir'};
+
+const VOCAB = {
+ 'Regiones y lugares':[
+  ['la Sierra','안데스 산악 지역','🏔️'],['la Costa','해안 지역','🏖️'],['el Oriente','동부(아마존) 지역','🌿'],['las Galápagos','갈라파고스 제도','🐢'],
+  ['la Amazonía','아마존 지역','🌳'],['Quito','키토 (에콰도르의 수도)','🏙️'],['el volcán','화산','🌋'],['la montaña','산','⛰️'],
+  ['el bosque tropical','열대우림','🌴'],['el río','강','🏞️'],['el lago','호수','💧'],['la laguna','작은 호수, 석호','🦆'],
+  ['la cascada','폭포','💦'],['la cueva','동굴','🕳️'],['la playa','해변','🏝️'],['el mar','바다','🌊'],['el cielo','하늘','☁️'],
+  ['la isla','섬','🏝️'],['las aguas termales','온천','♨️'],['el refugio','(산의) 대피소, 산장','🛖'],['el columpio','그네','🪢'],
+  ['el acantilado','절벽','🪨'],['la comunidad indígena','원주민 공동체','🏘️']],
+ 'Animales':[
+  ['la tortuga gigante','거대 거북','🐢'],['el lobo marino','바다사자','🦭'],['el oso','곰','🐻'],['el ave / el pájaro','새','🐦'],
+  ['el caballo','말','🐴'],['los animales silvestres / salvajes','야생 동물','🐆']],
+ 'Actividades en la naturaleza':[
+  ['acampar','캠핑하다','⛺'],['hacer una caminata','하이킹하다, 걸어서 산행하다','🥾'],['hacer excursiones','소풍·견학을 가다','🎒'],
+  ['practicar escalada','암벽 등반을 하다','🧗'],['hacer esnórquel','스노클링을 하다','🤿'],['hacer kayak','카약을 타다','🛶'],
+  ['alquilar un kayak','카약을 빌리다','🛶'],['ir de pesca','낚시하러 가다','🎣'],['hacer una fogata','모닥불을 피우다','🔥'],
+  ['montar a caballo','말을 타다','🏇'],['volar en parapente','패러글라이딩을 하다','🪂'],['balancearse en un columpio','그네를 타다','🪢'],
+  ['observar aves','새를 관찰하다','🔭'],['observar las estrellas','별을 관찰하다','✨'],['tomar el sol','일광욕하다','😎'],
+  ['nadar','수영하다','🏊'],['sacar fotos','사진을 찍다','📸'],['ver cascadas','폭포를 보다','💦'],['pasear en bote','보트를 타고 둘러보다','🚤'],
+  ['recoger basura','쓰레기를 줍다','🗑️']],
+ 'Medio ambiente y reciclaje':[
+  ['el medio ambiente','환경','🌍'],['cuidar','돌보다, 보호하다','🤲'],['reciclar','재활용하다','♻️'],['el reciclaje','재활용','♻️'],
+  ['reutilizar','재사용하다','🔁'],['reducir','줄이다','📉'],['separar','분리하다','🔀'],['la basura','쓰레기','🗑️'],
+  ['el contenedor','(분리수거) 통','🚮'],['el plástico','플라스틱','🧴'],['el vidrio','유리','🍾'],['el papel','종이','📄'],
+  ['el cartón','골판지, 판지','📦'],['la lata','캔','🥫'],['la botella','병','🍼'],['la pila','건전지','🔋']],
+ 'Cultura y naturaleza':[
+  ['Ecuador','에콰도르','🇪🇨'],['el volcán Cotopaxi','코토팍시 화산','🌋'],['el volcán Pichincha','피친차 화산 (키토 옆)','🌋'],
+  ['las Lagunas de Mojanda','모한다 호수들','🏞️'],['los cofanes','코판족 (아마존의 원주민)','🏘️'],['los parques nacionales','국립공원','🏞️'],
+  ['la protección de la naturaleza','자연 보호','🛡️']]
+};
+
+const REGIONS = [
+ {id:'sierra',cls:'r-sierra',emo:'🏔️',name:'La Sierra',ko:'안데스 산악 지역',
+  desc:'에콰도르 한가운데를 남북으로 가로지르는 안데스 산맥 지역이에요. 수도 <b>Quito</b>가 있고, <b>Cotopaxi</b>와 <b>Pichincha</b> 같은 화산, <b>Lagunas de Mojanda</b>, 온천이 있어요. 높고 추운 곳이 많아요.',
+  ver:['Quito','el volcán Cotopaxi','el volcán Pichincha','las Lagunas de Mojanda','la montaña','las aguas termales','el refugio','el columpio','el acantilado'],
+  hacer:['hacer una caminata','practicar escalada','volar en parapente','montar a caballo','balancearse en un columpio','observar las estrellas','acampar'],
+  anim:['el oso','el caballo','el ave / el pájaro'],
+  ej:'El verano pasado subí al refugio del volcán Cotopaxi y después monté a caballo.'},
+ {id:'costa',cls:'r-costa',emo:'🏖️',name:'La Costa',ko:'태평양 해안 지역',
+  desc:'태평양을 따라 펼쳐진 따뜻한 해안 지역이에요. 해변과 바다, 절벽이 있고, 해산물 요리 <b>ceviche</b>가 유명해요. 바다에서 새와 고래도 볼 수 있어요.',
+  ver:['la playa','el mar','el acantilado','el cielo'],
+  hacer:['tomar el sol','nadar','hacer esnórquel','ir de pesca','observar aves','sacar fotos','recoger basura'],
+  anim:['el ave / el pájaro','el lobo marino'],
+  ej:'En la Costa tomé el sol, nadé en el mar y mi papá fue de pesca.'},
+ {id:'oriente',cls:'r-oriente',emo:'🌿',name:'El Oriente',ko:'동부 아마존 지역 (la Amazonía)',
+  desc:'안데스 산맥 동쪽의 <b>아마존 열대우림</b> 지역이에요. 강, 폭포, 동굴이 많고, <b>los cofanes</b> 같은 원주민 공동체가 숲을 지키며 살아요.',
+  ver:['el bosque tropical','el río','la cascada','la cueva','la laguna','la comunidad indígena'],
+  hacer:['pasear en bote','hacer kayak','ver cascadas','hacer excursiones','acampar','hacer una fogata','observar aves'],
+  anim:['los animales silvestres / salvajes','el ave / el pájaro'],
+  ej:'En el Oriente paseamos en bote por el río y visitamos una comunidad indígena.'},
+ {id:'gala',cls:'r-gala',emo:'🐢',name:'Las Galápagos',ko:'갈라파고스 제도',
+  desc:'본토에서 약 1,000 km 떨어진 태평양의 화산섬들이에요. 섬 대부분이 <b>국립공원</b>으로 보호되고, <b>거대 거북</b>과 <b>바다사자</b>가 살아요. 동물을 만지면 안 돼요!',
+  ver:['la isla','la playa','el mar','el volcán','los parques nacionales'],
+  hacer:['hacer esnórquel','alquilar un kayak','sacar fotos','observar aves','nadar','recoger basura'],
+  anim:['la tortuga gigante','el lobo marino','el ave / el pájaro'],
+  ej:'En las Galápagos vi tortugas gigantes e hice esnórquel con lobos marinos.'}
+];
+const REGION_Q = [
+ ['Aquí está Quito, la capital, y hay muchos volcanes.','sierra'],
+ ['Puedes ver tortugas gigantes y lobos marinos muy de cerca.','gala'],
+ ['Hay bosque tropical, ríos y comunidades indígenas como los cofanes.','oriente'],
+ ['Puedes tomar el sol en la playa y comer ceviche.','costa'],
+ ['Puedes hacer una caminata hasta el refugio del volcán Cotopaxi.','sierra'],
+ ['Paseas en bote por el río y ves animales silvestres en la selva.','oriente'],
+ ['Son islas en el océano Pacífico y casi todo es parque nacional.','gala'],
+ ['Hay acantilados y puedes observar ballenas desde el barco.','costa'],
+ ['Puedes caminar alrededor de las Lagunas de Mojanda.','sierra']
+];
+
+const CONN = [
+ ['y','그리고','Nadé y tomé el sol.'],['también','~도, 또한','También vi una cascada.'],['pero','하지만','Hizo frío, pero fue divertido.'],
+ ['porque','왜냐하면, ~때문에','Me gustó porque vi tortugas.'],['por eso','그래서','Llovió; por eso no acampamos.'],['además','게다가','Además, saqué muchas fotos.'],
+ ['primero','먼저, 첫째로','Primero, llegamos a Quito.'],['luego','그다음에','Luego, fuimos al volcán.'],['después','그 후에','Después, comimos en el refugio.'],
+ ['por último','마지막으로','Por último, volvimos a casa.']
+];
+const TIMES = [
+ ['ayer','어제'],['el verano pasado','지난여름'],['el fin de semana pasado','지난 주말'],['al día siguiente','다음 날'],
+ ['el último día','마지막 날'],['por la noche','밤에'],['el primer día','첫째 날'],['el año pasado','작년'],['la semana pasada','지난주'],['hace dos años','2년 전']
+];
+const CONN_Q = [
+ ['Fuimos a la playa ___ hizo mucho sol.','porque',['porque','pero','primero']],
+ ['Llovió mucho; ___, no acampamos.','por eso',['por eso','además','y']],
+ ['Quise ver el volcán, ___ estuvo nublado todo el día.','pero',['pero','porque','luego']],
+ ['Hice esnórquel. ___, observé tortugas gigantes.','Además',['Además','Pero','Porque']],
+ ['___, llegamos al hotel. Luego, comimos.','Primero',['Primero','Por último','Pero']],
+ ['Recogimos basura ___ separamos el plástico.','y',['y','pero','porque']],
+ ['Comimos en el refugio y ___ dormimos un poco.','después',['después','primero','porque']],
+ ['___, regresamos a casa muy cansados.','Por último',['Por último','Primero','Además']],
+ ['Mi hermano montó a caballo. Yo ___ monté a caballo.','también',['también','pero','por eso']],
+ ['No toqué a los animales ___ está prohibido.','porque',['porque','por eso','luego']]
+];
+const ORDERS = [
+ {name:'Historia A · 연결어',items:[
+  'Primero, llegamos al parque nacional muy temprano.',
+  'Luego, hicimos una caminata hasta la cascada.',
+  'Después, comimos sándwiches al lado del río.',
+  'Por la tarde, alquilamos un kayak en la laguna.',
+  'Por último, volvimos al hotel muy cansados.']},
+ {name:'Historia B · 시간 표현',items:[
+  'El primer día, llegué a Quito con mi familia.',
+  'Al día siguiente, fuimos al volcán Pichincha en teleférico.',
+  'Por la noche, observamos las estrellas desde el hotel.',
+  'Dos días después, viajamos a las Galápagos en avión.',
+  'El último día, recogimos basura en la playa y dijimos adiós.']}
+];
+const USEFUL = [
+ ['¿Qué tal tu fin de semana?','주말 어땠어?','¡Muy bien, gracias! Fue muy divertido.'],
+ ['¿Adónde fuiste?','어디에 갔어?','Fui a la playa con mis amigos.'],
+ ['¿Qué hiciste?','뭐 했어?','Nadé, tomé el sol y saqué muchas fotos.'],
+ ['¿Con quién fuiste?','누구랑 갔어?','Fui con mi familia.'],
+ ['¿Cómo fue?','어땠어?','Fue increíble, pero un poco cansado.'],
+ ['¿Te gustaría volver? ¿Por qué?','다시 가고 싶어? 왜?','Sí, me gustaría volver porque la naturaleza es muy bonita.']
+];
+
+const STORIES = [
+ {title:'1 · Limpiamos la playa',narr:'Lucía',
+  text:'El sábado pasado, mi clase y yo fuimos a una playa de la Costa de Ecuador. Primero, el profesor nos dio bolsas y guantes. Luego, recogimos basura durante dos horas. Encontramos muchas botellas de plástico, latas y hasta una pila vieja. Mi amigo Mateo separó el vidrio y el plástico en dos contenedores. Yo saqué fotos para el periódico de la escuela. Después, comimos ceviche en un restaurante pequeño. Por la tarde hizo mucho sol, por eso nadamos un poco en el mar. Por último, escribimos una lista de ideas para reducir el plástico en casa. Fue un día cansado, pero muy bonito.',
+  tf:[['Lucía fue a la playa con su familia.',false,'Fue con su clase (mi clase y yo).'],
+      ['Recogieron basura durante dos horas.',true,'"recogimos basura durante dos horas"'],
+      ['Encontraron una pila vieja.',true,'"hasta una pila vieja"'],
+      ['Lucía separó el vidrio y el plástico.',false,'Mateo lo separó. Lucía sacó fotos.'],
+      ['Por la tarde llovió y no nadaron.',false,'Hizo mucho sol, por eso nadaron.'],
+      ['Al final escribieron ideas para reducir el plástico.',true,'"Por último, escribimos una lista de ideas…"']],
+  wq:[['¿Qué hizo Lucía para el periódico de la escuela?',['saco','fotos'],'Lucía sacó fotos para el periódico de la escuela.'],
+      ['¿Qué hicieron por la tarde? ¿Por qué?',['nadaron','sol'],'Por la tarde nadaron en el mar porque hizo mucho sol.']]},
+ {title:'2 · Reciclaje en casa',narr:'Diego',
+  text:'El mes pasado, mi familia y yo empezamos un proyecto de reciclaje en casa. Primero, mi papá compró tres contenedores: uno para el papel y el cartón, otro para el plástico y otro para el vidrio. Mi hermana pequeña pintó los contenedores de colores. Yo busqué información en internet y aprendí que una botella de plástico puede tardar cientos de años en desaparecer. Además, reutilicé unas latas viejas y las convertí en macetas para plantas. Mi mamá decidió no comprar más bolsas de plástico; ahora llevamos bolsas de tela al supermercado. Al final del mes, llevamos todo el reciclaje a un centro de la ciudad. ¡Fue una experiencia muy positiva!',
+  tf:[['El proyecto empezó el mes pasado.',true,'"El mes pasado… empezamos un proyecto"'],
+      ['La mamá compró tres contenedores.',false,'El papá los compró.'],
+      ['La hermana pintó los contenedores.',true,'"Mi hermana pequeña pintó los contenedores"'],
+      ['Diego reutilizó latas para hacer macetas.',true,'"reutilicé unas latas viejas y las convertí en macetas"'],
+      ['La familia compró más bolsas de plástico.',false,'La mamá decidió no comprar más bolsas de plástico.'],
+      ['Llevaron el reciclaje a la escuela.',false,'Lo llevaron a un centro de la ciudad.']],
+  wq:[['¿Qué aprendió Diego en internet?',['aprendio','botella','anos'],'Diego aprendió que una botella de plástico puede tardar cientos de años en desaparecer.'],
+      ['¿Qué decidió la mamá?',['decidio','bolsas'],'La mamá decidió no comprar más bolsas de plástico.']]},
+ {title:'3 · Voluntarios en Galápagos',narr:'Sofía',
+  text:'El verano pasado, estuve dos semanas en las islas Galápagos como voluntaria. El primer día, conocí a otros voluntarios de Chile, España y Corea. Al día siguiente, fuimos a un centro de tortugas gigantes. Allí, ayudamos a limpiar los corrales y les dimos comida a las tortugas pequeñas. Un guía nos explicó las reglas del parque nacional: está prohibido tocar a los animales. Por eso, cuando un lobo marino vino muy cerca de mí, no lo toqué; solo le saqué una foto. Por la noche, observamos las estrellas en la playa. El último día, plantamos árboles nativos con una comunidad local. Aprendí que proteger la naturaleza es responsabilidad de todos.',
+  tf:[['Sofía estuvo un mes en las Galápagos.',false,'Estuvo dos semanas.'],
+      ['Conoció a voluntarios de otros países.',true,'Chile, España y Corea.'],
+      ['Les dieron comida a las tortugas pequeñas.',true,'"les dimos comida a las tortugas pequeñas"'],
+      ['Sofía tocó al lobo marino.',false,'No lo tocó; solo le sacó una foto.'],
+      ['Por la noche observaron las estrellas.',true,'"Por la noche, observamos las estrellas"'],
+      ['El último día recogieron basura en el mar.',false,'Plantaron árboles nativos.']],
+  wq:[['¿Qué hizo Sofía cuando el lobo marino vino cerca?',['toco','foto'],'No lo tocó; solo le sacó una foto.'],
+      ['¿Qué hicieron el último día?',['plantaron','arboles'],'El último día plantaron árboles nativos con una comunidad local.']]}
+];
+
+const EMAIL = {
+ from:'Valentina', to:'Camila', subj:'¡Mi viaje por Ecuador! 🌋',
+ text:'¡Hola, Camila! ¿Qué tal? Te escribo porque el fin de semana pasado hice un viaje increíble con mis tíos. El viernes salimos de Quito muy temprano y fuimos al volcán Cotopaxi. Hizo mucho frío, pero caminamos hasta el refugio. ¡Qué cansada estuve! El sábado, mis tíos decidieron ir a Baños. Allí me balanceé en un columpio enorme al lado de un acantilado y mi tío voló en parapente. ¡Fue muy divertido! Por la noche, nos bañamos en las aguas termales. El domingo viajamos al Oriente. Paseamos en bote por el río y vimos muchas aves de colores. También visitamos una comunidad indígena: los cofanes nos enseñaron cómo cuidan el bosque tropical. Aprendí mucho. ¿Y tú? ¿Qué hiciste el fin de semana? ¿Te gustaría venir conmigo la próxima vez? Un abrazo, Valentina',
+ mc:[
+  ['¿Cuál es la idea principal del correo?',['Valentina cuenta un viaje de fin de semana por la Sierra y el Oriente.','Valentina invita a Camila a su fiesta de cumpleaños.','Valentina describe su nueva escuela en Quito.'],0],
+  ['¿Con quién viajó Valentina?',['Con sus tíos.','Con su clase.','Con Camila.'],0],
+  ['¿Qué hizo su tío en Baños?',['Voló en parapente.','Se balanceó en un columpio.','Hizo esnórquel.'],0],
+  ['¿Dónde se bañaron por la noche?',['En las aguas termales.','En el mar.','En el río.'],0],
+  ['¿Qué les enseñaron los cofanes?',['Cómo cuidan el bosque tropical.','Cómo pescar en el río.','Cómo hacer una fogata.'],0]
+ ],
+ order:['Caminaron hasta el refugio del Cotopaxi.','Valentina se balanceó en un columpio.','Se bañaron en las aguas termales.','Pasearon en bote por el río.']
+};
+
+const WR_PROMPTS = [
+ ['주말','¿Qué hiciste el fin de semana pasado?','El fin de semana pasado fui al parque con mi hermano. Primero, caminamos por el bosque y vimos muchos pájaros. Luego, comimos sándwiches al lado del lago. Mi hermano sacó muchas fotos, pero yo jugué al fútbol con unos amigos. Después, recogimos la basura y la separamos en los contenedores. Por último, volvimos a casa en autobús. ¡Fue un día muy bonito!'],
+ ['자연 여행','Cuenta un viaje a la naturaleza: ¿adónde fuiste y qué hiciste?','El verano pasado fui a la montaña con mi familia. El primer día hicimos una caminata hasta una cascada enorme. Por la noche acampamos y mi papá hizo una fogata. También observamos las estrellas porque el cielo estuvo muy claro. Al día siguiente, mi hermana y yo montamos a caballo. Tuve un poco de miedo, pero me encantó. Además, aprendí mucho sobre la naturaleza.'],
+ ['환경','¿Qué hiciste tú (o tu familia) para cuidar el medio ambiente?','El mes pasado mi familia y yo decidimos cuidar más el medio ambiente. Primero, compramos contenedores para reciclar el plástico, el vidrio y el papel. Luego, yo reutilicé unas botellas y las convertí en macetas. Mi mamá dejó de comprar bolsas de plástico, por eso ahora usamos bolsas de tela. Además, el sábado pasado recogimos basura en la playa con mi clase. Fue muy importante para mí.'],
+ ['이메일','Imagina que fuiste a las Galápagos. Escribe un correo a un amigo.','¡Hola, Jun! ¿Qué tal? La semana pasada estuve en las islas Galápagos con mis padres. Primero, visitamos un centro de tortugas gigantes y saqué muchas fotos. Luego, alquilamos un kayak y vimos lobos marinos en el mar. Al día siguiente hice esnórquel y vi peces de colores. No toqué a los animales porque está prohibido. ¡Fue increíble! ¿Te gustaría venir conmigo el próximo año? Un abrazo.'],
+ ['학교 여행','¿Qué hicieron tú y tus amigos en un viaje escolar?','El año pasado mi clase hizo un viaje escolar a un parque nacional. Primero, llegamos en autobús muy temprano. Luego, un guía nos explicó las reglas del parque. Mis amigos y yo hicimos una caminata y observamos aves. Después, comimos al lado del río. Mi amiga Ana encontró una cueva pequeña, pero no entramos. Por último, volvimos a la escuela muy cansados, pero felices.']
+];
+
+const TRIP_OPTS = [['🏖️','la playa'],['⛰️','las montañas'],['⛺','un campamento'],['👵','la casa de mis abuelos'],['🚌','un viaje escolar'],['✈️','otro país']];
+const SLIDES = [
+ {h:'Título',ko:'제목 슬라이드',q:'여행 제목 + 대표 사진 1장',kw:'Mi viaje a …',
+  st:['Hola, me llamo … .','Hoy voy a hablar del viaje más especial de mi vida: …']},
+ {h:'¿Adónde? ¿Cuándo? ¿Con quién?',ko:'어디? 언제? 누구와?',q:'Where did you go? When? Who with?',kw:'Quito · verano pasado · familia',
+  st:['El verano pasado fui a … .','Hace … años fui a … .','Fui con mi familia / mis amigos.','Viajamos en avión / en coche / en autobús.','Estuvimos … días allí.']},
+ {h:'¿Qué hicimos?',ko:'무엇을 했나? (나 · 다른 사람 · 모두)',q:'yo / él·ella·ellos / nosotros 를 모두 써요!',kw:'yo · mi hermano · nosotros',
+  st:['Primero, yo visité … .','Yo comí … y me encantó.','Mi hermano/a hizo … .','Mis padres tuvieron … .','Luego, todos nosotros fuimos a … .','Después, nosotros pudimos … .']},
+ {h:'¿Qué vi?',ko:'무엇을 봤나?',q:'What did you see?',kw:'volcán · cascada · tortugas',
+  st:['Vi un volcán / una cascada / muchas aves.','También vimos … .','¡Fue impresionante porque … !']},
+ {h:'En la naturaleza',ko:'자연에서 한 활동 + 장소를 어떻게 지켰나?',q:'Outdoor activities? How did you take care of the place?',kw:'caminata · kayak · recoger basura',
+  st:['Hice una caminata hasta … .','Acampé / Hice kayak / Monté a caballo.','Para cuidar el lugar, recogí la basura.','No toqué a los animales.','Separamos el plástico y reciclamos las botellas.']},
+ {h:'¿Qué aprendí?',ko:'무엇을 배웠나? 왜 의미 있었나?',q:'What did you learn? Why was it meaningful?',kw:'aprender · naturaleza · volver',
+  st:['En este viaje aprendí que … .','Fue especial porque … .','Por eso, ahora yo … .','Me gustaría volver porque … .','¡Muchas gracias!']}
+];
+const EXAMPLE = {
+ title:'Mi viaje más especial: Ecuador',
+ slides:[
+  ['Mi viaje más especial: Ecuador','Hola, me llamo Minjun. Hoy voy a hablar del viaje más especial de mi vida: mi viaje a Ecuador.'],
+  ['verano pasado · familia · avión · 10 días','El verano pasado fui a Ecuador con mi familia. Viajamos en avión desde Seúl y el viaje fue muy largo. Tuve un poco de miedo en el avión, pero después dormí. Estuvimos allí diez días.'],
+  ['Quito · locro de papa · mercado · Galápagos','Primero, visitamos Quito, la capital. Yo comí locro de papa y me encantó. Mi hermana compró muchos recuerdos en un mercado. Luego, todos nosotros fuimos a las Galápagos en avión.'],
+  ['tortugas gigantes · lobos marinos · aves','En las Galápagos vi tortugas gigantes y lobos marinos en la playa. Un lobo marino durmió muy cerca de nosotros. También vimos aves de colores y el mar más azul del mundo. ¡Fue increíble!'],
+  ['esnórquel · kayak · volcán · basura','En la naturaleza hice esnórquel y mi papá alquiló un kayak. Un día hicimos una caminata a un volcán. Para cuidar el lugar, no tocamos a los animales y recogimos la basura de la playa.'],
+  ['naturaleza frágil · reciclar · volver','En este viaje aprendí que la naturaleza es frágil y que todos tenemos que protegerla. Por eso, ahora reciclo más en casa. Me gustaría volver a Ecuador porque es un país maravilloso. ¡Muchas gracias!']
+ ]
+};
+const QBANK = [
+ ['¿Adónde fuiste?','어디에 갔어요?','Fui a …'],['¿Cuándo fuiste?','언제 갔어요?','Fui el verano pasado / hace dos años.'],
+ ['¿Con quién fuiste?','누구와 갔어요?','Fui con …'],['¿Cómo viajaste?','어떻게 갔어요? (교통수단)','Viajé en avión / en coche / en autobús.'],
+ ['¿Qué hiciste el primer día?','첫날 뭐 했어요?','El primer día, visité …'],['¿Qué comiste?','뭐 먹었어요?','Comí …'],
+ ['¿Qué viste?','뭘 봤어요?','Vi …'],['¿Qué hicieron tú y tu familia por la noche?','밤에 가족과 뭐 했어요?','Por la noche, nosotros …'],
+ ['¿Qué actividad hiciste en la naturaleza?','자연에서 어떤 활동을 했어요?','Hice una caminata / Acampé / Nadé…'],
+ ['¿Cómo cuidaste el lugar?','그 장소를 어떻게 보호했어요?','Recogí la basura / No toqué a los animales.'],
+ ['¿Sacaste muchas fotos? ¿De qué?','사진 많이 찍었어요? 뭘?','Sí, saqué fotos de …'],['¿Tuviste algún problema en el viaje?','여행 중 문제 있었어요?','Sí, tuve un problema: … / No, no tuve problemas.'],
+ ['¿Qué fue lo mejor del viaje?','가장 좋았던 건?','Lo mejor fue …'],['¿Por qué fue tan especial este viaje?','왜 그렇게 특별했어요?','Fue especial porque …'],
+ ['¿Qué aprendiste en este viaje?','이 여행에서 뭘 배웠어요?','Aprendí que …'],['¿Te gustaría volver? ¿Por qué?','다시 가고 싶어요? 왜?','Sí, me gustaría volver porque …'],
+ ['¿Qué compraste?','뭘 샀어요?','Compré …'],['¿Hizo buen tiempo?','날씨 좋았어요?','Sí, hizo sol. / No, llovió mucho.']
+];
+const RUBRIC = [
+ ['Contenido (내용)',['어디·누구와·한 일·본 것·자연·배운 점 등 모든 부분을 자세히','대부분을 어느 정도 자세히','2–3개 부분만, 매우 짧음','주제에서 벗어나거나 거의 없음']],
+ ['Pretérito (과거형)',['과거형 8개+, 불규칙 3개+, yo·él/ella·nosotros 사용, 실수 적음','실수가 조금 있거나, 인칭 2개만 / 불규칙 1–2개','실수 많음, 현재형과 섞어 씀','과거형을 쓰지 않음']],
+ ['Vocabulario (어휘)',['여행·자연 어휘 5개+','3–4개','1–2개','단원 어휘 없음']],
+ ['Pronunciación y fluidez (발음·유창성)',['또렷하고 자연스럽게, 읽지 않고, 질문에 쉽게 답함','대체로 또렷, 조금 읽음, 약간 멈춤','가끔 알아듣기 어렵고 많이 읽음','매우 불분명하거나 전부 읽음']],
+ ['PowerPoint (시각 자료)',['내 사진 6장이 말과 맞고, 키워드만, 철자 정확','5장, 또는 글이 많거나 철자 실수 조금','3–4장, 사진이 안 맞거나 문단을 읽음','PPT 없음 또는 여행과 무관']]
+];
+const RECYCLE = [
+ ['la botella de plástico','🧴','pl'],['la lata de refresco','🥫','pl'],['la bolsa de plástico','🛍️','pl'],
+ ['la botella de vidrio','🍾','vi'],['el frasco de vidrio','🫙','vi'],['el vaso roto de vidrio','🥛','vi'],
+ ['el periódico','📰','pa'],['la caja de cartón','📦','pa'],['el cuaderno viejo','📓','pa'],
+ ['la pila','🔋','pi'],['la pila del reloj','⌚','pi']
+];
+const BINS = {pl:['Plástico y latas','🟡','b-pl'],vi:['Vidrio','🟢','b-vi'],pa:['Papel y cartón','🔵','b-pa'],pi:['Pilas','🔴','b-pi']};
+
+// vocabulary detectors (on accent-free lowercase text)
+const VOC_RX = [
+ ['volcán','volcan(es)?'],['montaña','montanas?'],['bosque','bosques?'],['río','rios?'],['lago','lagos?'],['laguna','lagunas?'],['cascada','cascadas?'],
+ ['cueva','cuevas?'],['playa','playas?'],['mar','mar'],['cielo','cielo'],['isla','islas?'],['aguas termales','aguas termales'],['refugio','refugio'],
+ ['columpio','columpios?'],['acantilado','acantilados?'],['comunidad indígena','comunidad(es)? (indigenas?|local(es)?)'],['selva','selva'],
+ ['Amazonía','amazonia'],['Galápagos','galapagos'],['tortuga','tortugas?( gigantes?)?'],['lobo marino','lobos? marinos?'],['oso','osos?'],
+ ['ave','aves?'],['pájaro','pajaros?'],['caballo','caballos?'],['animales','animal(es)?'],['acampar','acamp[a-z]*'],['caminata','caminatas?'],
+ ['excursión','excursion(es)?'],['escalada','escalada'],['esnórquel','esnorquel|snorkel'],['kayak','kayaks?'],['pesca','pesca|pesque|pescamos|pescaron|pesco|pescar'],
+ ['fogata','fogatas?'],['parapente','parapente'],['estrellas','estrellas?'],['sol','sol'],['fotos','fotos?'],['bote','botes?'],['basura','basura'],
+ ['naturaleza','naturaleza'],['medio ambiente','medio ambiente'],['reciclar','recicl[a-z]*'],['reutilizar','reutili[a-z]*'],['plástico','plasticos?'],
+ ['botella','botellas?'],['parque nacional','parques? nacional(es)?'],['viaje','viajes?'],['avión','avion(es)?'],['hotel','hotel(es)?'],
+ ['vacaciones','vacaciones'],['nadar','nad(ar|e|aste|o|amos|aron)'],['volcán Cotopaxi','cotopaxi'],['Quito','quito'],['contenedor','contenedor(es)?'],
+ ['mochila','mochilas?'],['maleta','maletas?'],['vidrio','vidrio'],['lata','latas?'],['árbol','arbol(es)?'],['flores','flor(es)?'],['peces','pez|peces']
+];
+const CONN_RX = [['y','y'],['también','tambien'],['pero','pero'],['porque','porque'],['por eso','por eso'],['además','ademas'],['primero','primero'],['luego','luego'],['después','despues'],['por último','por ultimo']];
+const TIME_RX = [['ayer','ayer'],['… pasado/a','(el|la) [a-z ]{2,18} pasad[oa]'],['al día siguiente','al dia siguiente'],['el último día','el ultimo dia'],['el primer día','el primer dia'],['por la noche/tarde/mañana','por la (noche|tarde|manana)'],['hace … años/días','hace [a-z0-9]+ (anos|meses|dias|semanas)']];
+/* ===================== CORE ===================== */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+const norm = s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const KEY='fayston_20261128_v1';
+let S={done:{},drill:{ok:0,best:0},sp:{trip:'',title:'',slides:SLIDES.map(()=>({kw:'',sc:''})),spoke2:false},rub:{}};
+try{const r=localStorage.getItem(KEY); if(r){const o=JSON.parse(r); S={...S,...o,sp:{...S.sp,...(o.sp||{})}}; if(!S.sp.slides||S.sp.slides.length!==6)S.sp.slides=SLIDES.map(()=>({kw:'',sc:''}));}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function markDone(id){ if(!S.done[id]){S.done[id]=true;save();renderTodo();} }
+
+/* ---------- TTS ---------- */
+let VOICES=[], VOICE=null, RATE=0.9;
+function voiceScore(v){let s=0;const n=v.name;
+  if(/natural/i.test(n))s+=6; if(/online/i.test(n))s+=4; if(/google/i.test(n))s+=3; if(/premium|enhanced|neural/i.test(n))s+=4;
+  if(/es[-_](US|MX|419|EC|CO|AR|CL|PE)/i.test(v.lang))s+=2; else if(/es[-_]ES/i.test(v.lang))s+=1; return s;}
+function loadVoices(){
+  if(!('speechSynthesis' in window))return;
+  VOICES=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a));
+  const sel=$('#voiceSel'); if(!sel)return;
+  sel.innerHTML=VOICES.length?VOICES.map((v,i)=>`<option value="${i}">${esc(v.name)} (${v.lang})</option>`).join(''):'<option>스페인어 음성 없음</option>';
+  let saved=null; try{saved=localStorage.getItem(KEY+'_voice');}catch(e){}
+  const si=VOICES.findIndex(v=>v.name===saved); sel.value=si>=0?si:0; VOICE=VOICES[si>=0?si:0]||null;
+}
+if('speechSynthesis' in window){loadVoices(); speechSynthesis.onvoiceschanged=loadVoices;}
+function stopSpeak(){ if('speechSynthesis' in window)speechSynthesis.cancel(); }
+function speak(text,onend,rate){
+  if(!('speechSynthesis' in window)){onend&&onend();return;}
+  speechSynthesis.cancel();
+  const parts=String(text).replace(/\s*\/\s*/g,', ').match(/[^.!?]+[.!?]*/g)||[text];
+  let i=0;
+  const next=()=>{ if(i>=parts.length){onend&&onend();return;}
+    const u=new SpeechSynthesisUtterance(parts[i++].trim()); u.lang=VOICE?VOICE.lang:'es-US'; if(VOICE)u.voice=VOICE; u.rate=rate||RATE;
+    u.onend=next; u.onerror=()=>{}; speechSynthesis.speak(u); };
+  next();
+}
+function spkBtn(t){return `<button class="spk" data-say="${esc(t)}" title="듣기" aria-label="듣기">🔊</button>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]'); if(b){e.preventDefault();speak(b.dataset.say);}});
+
+/* ---------- NAV ---------- */
+const NAV=[['home','🏠 Inicio'],['ecuador','🇪🇨 Ecuador'],['vocab','📚 Vocabulario'],['gram','⚙️ Pretérito'],['conn','🔗 Conectores'],['t2','🎧 Test II'],['t3','🎤 Test III'],['sim','🏁 Simulacro']];
+function go(id,noScroll){
+  if(!$('#v-'+id))id='home';
+  $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+id));
+  $$('#navIn button').forEach(b=>b.classList.toggle('on',b.dataset.v===id));
+  stopSpeak(); if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  if(!noScroll)window.scrollTo({top:$('header.hero').offsetHeight-4,behavior:'smooth'});
+}
+$('#navIn').innerHTML=NAV.map(([id,l])=>`<button data-v="${id}">${l}</button>`).join('');
+$('#navIn').addEventListener('click',e=>{const b=e.target.closest('button'); if(b)go(b.dataset.v);});
+
+/* ---------- TODO / progress ---------- */
+const TODO=[['region','에콰도르 지역 퀴즈 풀기','ecuador'],['vocq','어휘 퀴즈 80% 이상','vocab'],['recycle','분리수거 게임 완주','vocab'],
+ ['drill','동사 변화 20개 맞히기','gram'],['connq','연결어 퀴즈 80% 이상','conn'],['order','이야기 순서 맞추기 2개','conn'],
+ ['listen0','듣기 1 · Limpiamos la playa','t2'],['listen1','듣기 2 · Reciclaje en casa','t2'],['listen2','듣기 3 · Voluntarios en Galápagos','t2'],
+ ['read','이메일 읽기 문제','t2'],['write','쓰기 연습 목표 달성','t2'],['slides','발표 슬라이드 6장 + 체크리스트 통과','t3'],
+ ['reh','리허설(2분 + 깜짝 질문) 1회','t3'],['rubric','루브릭 자가점검','t3'],['sim','모의고사 80% 이상','sim']];
+function renderTodo(){
+  const n=TODO.filter(t=>S.done[t[0]]).length;
+  $('#progBar').style.width=(n/TODO.length*100)+'%'; $('#progTxt').textContent=`${n} / ${TODO.length} 완료`;
+  $('#todoList').innerHTML=TODO.map(([id,l,v])=>`<div class="todo ${S.done[id]?'done':''}"><span class="ck">${S.done[id]?'✓':''}</span><a href="#${v}" data-go="${v}">${l}</a><span class="muted">→</span></div>`).join('');
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]'); if(a){e.preventDefault();go(a.dataset.go);}});
+
+/* ---------- accent buttons (generic) ---------- */
+let lastField=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('input[type=text],textarea'))lastField=e.target;});
+function insertChar(ch){const f=lastField; if(!f)return; const s=f.selectionStart??f.value.length, en=f.selectionEnd??s;
+  f.value=f.value.slice(0,s)+ch+f.value.slice(en); f.focus(); f.selectionStart=f.selectionEnd=s+ch.length; f.dispatchEvent(new Event('input',{bubbles:true}));}
+function accBar(){return ['á','é','í','ó','ú','ñ','¿','¡'].map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join('');}
+document.addEventListener('mousedown',e=>{const b=e.target.closest('[data-ch]'); if(b){e.preventDefault();insertChar(b.dataset.ch);}});
+
+/* ===================== CONJUGATION ENGINE ===================== */
+function conj(v){
+  if(IRR[v])return IRR[v]; if(YV[v])return YV[v];
+  const st=v.slice(0,-2), e=v.slice(-2);
+  if(e==='ar'){const f=AR_END.map(x=>st+x);
+    if(v.endsWith('car'))f[0]=v.slice(0,-3)+'qué'; else if(v.endsWith('gar'))f[0]=v.slice(0,-3)+'gué'; else if(v.endsWith('zar'))f[0]=v.slice(0,-3)+'cé';
+    return f;}
+  return ER_END.map(x=>st+x);
+}
+const FORMS=new Map(); const FORMS_NOACC=new Map();
+function addForms(v,irr){conj(v).forEach((f,i)=>{if(!f)return; if(!FORMS.has(f))FORMS.set(f,{v,i,irr}); const n=norm(f); if(n!==f&&!(i===2&&v.endsWith('ar'))&&!FORMS_NOACC.has(n))FORMS_NOACC.set(n,f);});}
+VERBS.forEach(([v,,t])=>addForms(v,t==='irr'));
+['conducir','andar'].forEach(v=>addForms(v,true));
+EXTRA_V.forEach(v=>addForms(v,false));
+Object.entries(EXTRA_FORMS).forEach(([f,v])=>{ if(!FORMS.has(f))FORMS.set(f,{v,i:/ió$/.test(f)?2:/ieron$/.test(f)?4:/imos$/.test(f)?3:/iste$/.test(f)?1:0,irr:false}); });
+const IRR_FORMS=new Set(); Object.entries(IRR).forEach(([v,a])=>a.forEach(f=>f&&IRR_FORMS.add(f)));
+// present-tense collisions that should not be counted when written WITHOUT tilde are already excluded (we only count exact forms)
+
+const NOACC_SKIP=new Set(['viaje','baile','cambio','pase']);
+function analyze(text){
+  const toks=(String(text).toLowerCase().match(/[a-záéíóúüñ]+/g))||[];
+  const verbs=new Map(), tilde=new Set(); const per={yo:false,ter:false,nos:false};
+  toks.forEach(t=>{const f=FORMS.get(t);
+    if(f){verbs.set(t,f); if(f.i===0)per.yo=true; if(f.i===2||f.i===4)per.ter=true; if(f.i===3)per.nos=true;}
+    else if(FORMS_NOACC.has(t)&&!NOACC_SKIP.has(t)) tilde.add(t+' → '+FORMS_NOACC.get(t));});
+  const n=' '+norm(text).replace(/[^a-zñ0-9 ]/g,' ').replace(/\s+/g,' ')+' ';
+  const vocab=VOC_RX.filter(([,r])=>new RegExp('\\b('+r+')\\b').test(n)).map(x=>x[0]);
+  const conn=CONN_RX.filter(([,r])=>new RegExp('\\b'+r+'\\b').test(n)).map(x=>x[0]);
+  const time=TIME_RX.filter(([,r])=>new RegExp('\\b'+r+'\\b').test(n)).map(x=>x[0]);
+  const irr=[...verbs.keys()].filter(k=>IRR_FORMS.has(k));
+  return {verbs:[...verbs.keys()],irr,per,vocab,conn,time,tilde:[...tilde],words:toks.length};
+}
+const VOC_HL=new Set(['volcan','montana','bosque','rio','lago','laguna','cascada','cueva','playa','mar','cielo','isla','refugio','columpio','acantilado','tortuga','tortugas','lobo','lobos','oso','ave','aves','pajaro','pajaros','caballo','caminata','esnorquel','kayak','fogata','parapente','estrellas','fotos','bote','basura','naturaleza','reciclaje','plastico','botella','botellas','vidrio','lata','latas','pila','contenedores','galapagos','amazonia','selva','termales','cascadas','montanas','islas','volcanes','animales','marinos','gigantes','gigante','indigena','cofanes','cotopaxi','pichincha','mojanda']);
+const CONN_HL=new Set(['primero','luego','después','además','también','pero','porque','eso','último']);
+function highlight(text){
+  return esc(text).replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g,w=>{const l=w.toLowerCase();
+    if(FORMS.has(l))return `<mark class="${IRR_FORMS.has(l)?'pi':'pv'}">${w}</mark>`;
+    if(VOC_HL.has(norm(l)))return `<mark class="vc">${w}</mark>`;
+    if(CONN_HL.has(l))return `<mark class="cn">${w}</mark>`; return w;});
+}
+const LEGEND=`<div class="legend muted"><span><mark class="pv">규칙 과거형</mark></span><span><mark class="pi">불규칙 과거형</mark></span><span><mark class="vc">단원 어휘</mark></span><span><mark class="cn">연결어</mark></span></div>`;
+
+/* ===================== GENERIC MC ===================== */
+function renderMC(box,items,onFinish){
+  let answered=0,score=0;
+  box.innerHTML=items.map((it,k)=>`<div class="q" data-k="${k}"><div><b>${k+1}.</b> ${it.q} ${it.say?spkBtn(it.say):''}</div><div class="opts">${it.order.map(o=>`<button class="opt" data-o="${o}">${esc(it.opts[o])}</button>`).join('')}</div><div class="fb"></div></div>`).join('')+`<div class="score hide" data-res></div>`;
+  box.onclick=e=>{if(e.target.closest('[data-retry]')){box.dispatchEvent(new Event('retry'));return;} const b=e.target.closest('.opt'); if(!b||b.disabled)return; const q=b.closest('.q'), it=items[+q.dataset.k], o=+b.dataset.o;
+    $$('.opt',q).forEach(x=>{x.disabled=true; if(+x.dataset.o===it.a)x.classList.add('right');});
+    const fb=$('.fb',q);
+    if(o===it.a){score++; fb.className='fb ok'; fb.innerHTML='✅ ¡Correcto! '+(it.ex||'');} else {b.classList.add('wrong'); fb.className='fb no'; fb.innerHTML='❌ 정답: <b>'+esc(it.opts[it.a])+'</b> '+(it.ex||'');}
+    if(++answered===items.length){const r=$('[data-res]',box); r.classList.remove('hide'); const p=Math.round(score/items.length*100);
+      r.innerHTML=`점수: ${score} / ${items.length} (${p}%) ${p>=80?'🎉':'💪 다시 도전!'} <button class="btn sm alt" data-retry>다시 풀기</button>`;
+      onFinish&&onFinish(score,items.length);}};
+}
+function mcItem(q,opts,a,ex,say){return {q,opts,a,ex,say,order:shuffle(opts.map((_,i)=>i))};}
+
+/* ===================== ECUADOR ===================== */
+function renderRegions(){
+  $('#regions').innerHTML=REGIONS.map(r=>`<div class="region ${r.cls}" data-r="${r.id}"><div class="emo">${r.emo}</div><h3>${r.name}</h3><div style="opacity:.85">${r.ko}</div></div>`).join('');
+  $('#regions').onclick=e=>{const c=e.target.closest('.region'); if(c)showRegion(c.dataset.r);};
+  showRegion('sierra');
+  let items=[];
+  const build=()=>{items=shuffle(REGION_Q).slice(0,6).map(([q,a])=>{const opts=REGIONS.map(r=>r.name); return mcItem(esc(q),opts,REGIONS.findIndex(r=>r.id===a),'',q);});
+    renderMC($('#regionQuiz'),items,(s,n)=>{if(s/n>=.6)markDone('region');});};
+  build(); $('#regionQuiz').addEventListener('retry',build);
+}
+function showRegion(id){const r=REGIONS.find(x=>x.id===id);
+  $$('.region').forEach(c=>c.classList.toggle('on',c.dataset.r===id));
+  const chips=a=>`<div class="chips">${a.map(w=>`<span class="chip" data-say="${esc(w)}">🔊 ${esc(w)}</span>`).join('')}</div>`;
+  $('#regionDetail').innerHTML=`<h3>${r.emo} ${r.name} <span class="muted">· ${r.ko}</span></h3><p>${r.desc}</p>
+   <div class="grid g3"><div><span class="pill">👀 ¿Qué se puede ver?</span>${chips(r.ver)}</div><div><span class="pill lava">🏃 ¿Qué se puede hacer?</span>${chips(r.hacer)}</div><div><span class="pill leaf">🐾 Animales</span>${chips(r.anim)}</div></div>
+   <div class="callout green">📝 과거형 예문: <span class="es">${highlight(r.ej)}</span> ${spkBtn(r.ej)}</div>`;}
+
+/* ===================== VOCAB ===================== */
+const ALLVOC=Object.entries(VOCAB).flatMap(([c,a])=>a.map(x=>({es:x[0],ko:x[1],e:x[2],c})));
+let fcCat='전체', fcList=[], fcI=0;
+function renderVocab(){
+  const cats=['전체',...Object.keys(VOCAB)];
+  $('#vocCats').innerHTML=cats.map(c=>`<button data-c="${c}" class="${c===fcCat?'on':''}">${c}</button>`).join('');
+  $('#vocCats').onclick=e=>{const b=e.target.closest('button'); if(!b)return; fcCat=b.dataset.c; $$('#vocCats button').forEach(x=>x.classList.toggle('on',x===b)); setFc();};
+  setFc();
+  $('#fc').onclick=()=>$('#fc').classList.toggle('flip');
+  $('#fcNext').onclick=()=>{fcI=(fcI+1)%fcList.length;showFc();};
+  $('#fcPrev').onclick=()=>{fcI=(fcI-1+fcList.length)%fcList.length;showFc();};
+  $('#fcShuf').onclick=()=>{fcList=shuffle(fcList);fcI=0;showFc();};
+  $('#fcSpk').onclick=()=>speak(fcList[fcI].es);
+  $('#vocList').innerHTML=Object.entries(VOCAB).map(([c,a])=>`<h4 style="margin:14px 0 6px;color:var(--ocean)">${c}</h4><div class="tblwrap"><table>${a.map(x=>`<tr><td style="width:36px">${x[2]}</td><td class="es">${esc(x[0])}</td><td>${esc(x[1])}</td><td style="width:40px">${spkBtn(x[0])}</td></tr>`).join('')}</table></div>`).join('');
+  $$('[data-vq]').forEach(b=>b.onclick=()=>vocQuiz(b.dataset.vq));
+  $('#vocQuiz').addEventListener('retry',()=>vocQuiz(vqMode));
+  vocQuiz('es'); recycleStart();
+}
+function setFc(){fcList=fcCat==='전체'?[...ALLVOC]:ALLVOC.filter(x=>x.c===fcCat); fcI=0; showFc();}
+function showFc(){const x=fcList[fcI]; $('#fc').classList.remove('flip'); $('#fcEmo').textContent=x.e; $('#fcEs').textContent=x.es; $('#fcKo').textContent=x.ko; $('#fcEs2').textContent=x.es; $('#fcPos').textContent=`${fcI+1} / ${fcList.length}`;}
+let vqMode='es';
+function vocQuiz(mode){ vqMode=mode;
+  const pool=shuffle(ALLVOC).slice(0,10);
+  const items=pool.map(w=>{const same=ALLVOC.filter(x=>x.c===w.c&&x.es!==w.es); const ds=shuffle(same.length>=3?same:ALLVOC.filter(x=>x.es!==w.es)).slice(0,3); const all=[w,...ds];
+    if(mode==='ko')return mcItem(`<b>${esc(w.ko)}</b> ${w.e} 를 스페인어로?`,all.map(x=>x.es),0);
+    if(mode==='listen')return mcItem(`🎧 듣고 뜻을 고르세요`,all.map(x=>x.ko),0,'('+esc(w.es)+')',w.es);
+    return mcItem(`<span class="es">${esc(w.es)}</span> 의 뜻은?`,all.map(x=>x.ko),0,'',w.es);});
+  renderMC($('#vocQuiz'),items,(s,n)=>{if(s/n>=.8)markDone('vocq');});
+}
+let recQ=[],recI=0,recOk=0;
+function recycleStart(){recQ=shuffle(RECYCLE);recI=0;recOk=0;
+  $('#recBins').innerHTML=Object.entries(BINS).map(([k,[n,e,c]])=>`<button class="bin ${c}" data-b="${k}"><span class="e">🗑️</span>${n}</button>`).join('');
+  $('#recBins').onclick=e=>{const b=e.target.closest('.bin'); if(!b||recI>=recQ.length)return; const it=recQ[recI];
+    if(b.dataset.b===it[2]){recOk++; $('#recFb').className='fb ok'; $('#recFb').innerHTML=`✅ ¡Muy bien! <b>${esc(it[0])}</b> va al contenedor de <b>${BINS[it[2]][0].toLowerCase()}</b>.`;
+      speak(it[0]+' va al contenedor de '+BINS[it[2]][0].toLowerCase()); recI++; recShow();}
+    else{$('#recFb').className='fb no'; $('#recFb').innerHTML=`❌ 다시! <b>${esc(it[0])}</b>은(는) 어디로 갈까요?`;}};
+  recShow();}
+function recShow(){ if(recI>=recQ.length){$('#recItem').innerHTML=`🎉 ¡Reciclaste todo! <button class="btn sm" onclick="recycleStart()">다시 하기</button>`; markDone('recycle'); return;}
+  const it=recQ[recI]; $('#recItem').innerHTML=`${it[1]} ${esc(it[0])} ${spkBtn(it[0])} <div class="muted" style="font-size:.85rem;font-weight:400">${recI+1} / ${recQ.length}</div>`;}
+
+/* ===================== GRAMMAR ===================== */
+function conjTable(verbs,hl){
+  return `<div class="tblwrap"><table><tr><th></th>${verbs.map(v=>`<th>${v}</th>`).join('')}</tr>${PERS.map((p,i)=>`<tr><td class="muted">${p}</td>${verbs.map(v=>{const f=conj(v)[i]; if(!f)return '<td class="muted">—</td>';
+    let h=esc(f); if(hl==='end'){const st=v.slice(0,-2); if(f.startsWith(st))h=esc(st)+`<span class="end">${esc(f.slice(st.length))}</span>`;}
+    if(hl==='yo'&&i===0)h=`<span class="end">${esc(f)}</span>`; if(hl==='y'&&(i===2||i===4))h=`<span class="end">${esc(f)}</span>`;
+    return `<td><span class="es">${h}</span> <button class="spk" style="width:26px;height:26px;font-size:12px" data-say="${esc(f)}">🔊</button></td>`;}).join('')}</tr>`).join('')}</table></div>`;}
+function renderGram(){
+  $('#tblAR').innerHTML=conjTable(['hablar','visitar'],'end');
+  $('#tblER').innerHTML=conjTable(['comer','salir'],'end');
+  $('#tblSp').innerHTML=conjTable(['sacar','llegar','empezar'],'yo')+`<p class="muted" style="margin-top:6px">같은 그룹: practicar → practiqué, buscar → busqué, pescar → pesqué, tocar → toqué, jugar → jugué, cruzar → crucé, reutilizar → reutilicé</p>`;
+  $('#tblY').innerHTML=conjTable(['leer','oír','construir'],'y');
+  const irr=VERBS.filter(v=>v[2]==='irr');
+  $('#irrSel').innerHTML=irr.map(v=>`<option value="${v[0]}">${v[0]} — ${v[1]}</option>`).join('');
+  const showIrr=()=>{const v=$('#irrSel').value, v2=irr[(irr.findIndex(x=>x[0]===v)+1)%irr.length][0]; $('#tblIrr').innerHTML=conjTable([v,v2]);};
+  $('#irrSel').onchange=showIrr; showIrr();
+  initDrill();
+}
+const DMODES=[['all','🎲 전체'],['ar','-AR'],['sp','yo 철자 변화'],['er','-ER/-IR'],['y','y 변화'],['irr','불규칙']];
+let dMode='all', dCur=null, dStreak=0, dShown=false;
+function initDrill(){
+  $('#drillModes').innerHTML=DMODES.map(([k,l])=>`<button data-m="${k}" class="${k===dMode?'on':''}">${l}</button>`).join('');
+  $('#drillModes').onclick=e=>{const b=e.target.closest('button'); if(!b)return; dMode=b.dataset.m; $$('#drillModes button').forEach(x=>x.classList.toggle('on',x===b)); nextDrill();};
+  $('#accBtns').innerHTML=accBar();
+  $('#drIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(); dShown?nextDrill():checkDrill();}};
+  $('#drCheck').onclick=()=>dShown?nextDrill():checkDrill();
+  $('#drSkip').onclick=()=>{if(!dCur)return; $('#drFb').className='fb no'; $('#drFb').innerHTML=`정답: <b>${dCur.ans}</b> ${spkBtn(dCur.ans)}<br><span class="muted">${dCur.tip}</span>`; dStreak=0; dShown=true; $('#drCheck').textContent='다음 ▶'; updStreak();};
+  nextDrill();
+}
+const TIPS={ar:'-AR 어미: -é, -aste, -ó, -amos, -aron',sp:'yo에서만 철자 변화: -car→qué, -gar→gué, -zar→cé',er:'-ER/-IR 어미: -í, -iste, -ió, -imos, -ieron',y:'él/ellos에서 i→y: leyó, leyeron, oyó, construyó',irr:'불규칙 어미 -e, -iste, -o, -imos, -ieron (tilde 없음)'};
+function nextDrill(){
+  const pool=VERBS.filter(v=>dMode==='all'||v[2]===dMode);
+  let v,i,f; do{v=pick(pool); i=(dMode==='sp'&&Math.random()<.7)?0:(dMode==='y'&&Math.random()<.7)?pick([2,4]):Math.floor(Math.random()*5); f=conj(v[0])[i];}while(!f);
+  const subj=pick(SUBJ[i]);
+  dCur={v:v[0],ko:v[1],i,ans:f,tip:TIPS[v[2]]};
+  $('#drSent').innerHTML=`${pick(TIMEX)}, <b>${subj}</b> ______ …`;
+  $('#drVerb').innerHTML=`${v[0]} <button class="spk" data-say="${v[0]}">🔊</button>`;
+  $('#drPer').innerHTML=`<span class="pill sun">${PERS[i]}</span> <span class="muted">· ${v[1]}</span>`;
+  $('#drIn').value=''; $('#drFb').innerHTML=''; dShown=false; $('#drCheck').textContent='확인'; updStreak();
+  if(document.activeElement&&document.activeElement.id==='drIn')$('#drIn').focus();
+}
+function checkDrill(){
+  const a=$('#drIn').value.trim().toLowerCase(); if(!a)return;
+  const fb=$('#drFb');
+  if(a===dCur.ans){dStreak++; S.drill.ok++; S.drill.best=Math.max(S.drill.best,dStreak); save(); fb.className='fb ok'; fb.innerHTML=`✅ ¡Perfecto! <b>${dCur.ans}</b>`; speak(dCur.ans); if(S.drill.ok>=20)markDone('drill'); dShown=true; $('#drCheck').textContent='다음 ▶';}
+  else if(norm(a)===norm(dCur.ans)){fb.className='fb no'; fb.innerHTML=`🟡 거의 맞았어요! <b>tilde(´)</b>를 확인하세요 → <b>${dCur.ans}</b>`; dStreak=0; dShown=true; $('#drCheck').textContent='다음 ▶';}
+  else{fb.className='fb no'; fb.innerHTML=`❌ 다시 한 번! <span class="muted">${dCur.tip}</span>`; dStreak=0;}
+  updStreak();
+}
+function updStreak(){$('#drStreak').textContent=`🔥 연속 ${dStreak} · 최고 ${S.drill.best} · 누적 정답 ${S.drill.ok}개 ${S.drill.ok>=20?'✅':'(목표 20)'}`;}
+
+/* ===================== CONNECTORS ===================== */
+function makeOrder(pool,slot,fbEl,items,onOk){
+  let picked=[]; const sh=shuffle(items.map((t,i)=>i));
+  const draw=()=>{pool.innerHTML=sh.map(i=>`<div class="ord-item ${picked.includes(i)?'picked':''}" data-i="${i}"><span class="n">•</span>${esc(items[i])}</div>`).join('');
+    slot.innerHTML=picked.length?picked.map((i,k)=>`<div class="ord-item"><span class="n">${k+1}</span>${highlight(items[i])}</div>`).join(''):'<div class="muted">여기에 순서대로 쌓여요 ⬇️</div>';};
+  pool.onclick=e=>{const it=e.target.closest('.ord-item'); if(!it||it.classList.contains('picked'))return; picked.push(+it.dataset.i); draw();};
+  draw();
+  return {check(){ if(picked.length<items.length){fbEl.className='fb no';fbEl.textContent='모든 문장을 골라 주세요.';return;}
+      const ok=picked.every((v,k)=>v===k); fbEl.className='fb '+(ok?'ok':'no');
+      fbEl.innerHTML=ok?'✅ ¡Excelente! 순서가 완벽해요.':'❌ 순서가 달라요. 연결어(primero → luego → después → por último)와 시간 표현을 다시 보세요.';
+      if(ok){onOk&&onOk(); speak(items.join(' '));} },
+    reset(){picked=[];fbEl.textContent='';draw();}};
+}
+function renderConn(){
+  $('#connList').innerHTML=`<table>${CONN.map(c=>`<tr><td class="es">${c[0]}</td><td>${c[1]}</td><td class="muted" style="font-size:.88rem">${esc(c[2])}</td><td>${spkBtn(c[2])}</td></tr>`).join('')}</table>`;
+  $('#timeList').innerHTML=`<table>${TIMES.map(c=>`<tr><td class="es">${c[0]}</td><td>${c[1]}</td><td>${spkBtn(c[0])}</td></tr>`).join('')}</table><div class="callout">시간 표현은 문장 맨 앞에 두고 쉼표(,)를 찍으면 자연스러워요: <span class="es">Al día siguiente, fuimos al río.</span></div>`;
+  const build=()=>{const items=shuffle(CONN_Q).slice(0,8).map(([q,a,o])=>mcItem(esc(q).replace('___','<b style="color:var(--lava)">_____</b>'),o,o.indexOf(a),'',q.replace('___',a)));
+    renderMC($('#connQuiz'),items,(s,n)=>{if(s/n>=.8)markDone('connq');});};
+  build(); $('#connQuiz').addEventListener('retry',build);
+  let cur=0, ord=null; const okSet=new Set(S.orderOk||[]);
+  const load=k=>{cur=k; $$('#ordTabs button').forEach((b,i)=>b.classList.toggle('on',i===k));
+    ord=makeOrder($('#ordPool'),$('#ordSlot'),$('#ordFb'),ORDERS[k].items,()=>{okSet.add(k); S.orderOk=[...okSet]; save(); if(okSet.size>=2)markDone('order');});};
+  $('#ordTabs').innerHTML=ORDERS.map((o,i)=>`<button>${o.name}</button>`).join('');
+  $('#ordTabs').onclick=e=>{const b=e.target.closest('button'); if(b)load($$('#ordTabs button').indexOf(b));};
+  $('#ordCheck').onclick=()=>ord.check(); $('#ordReset').onclick=()=>ord.reset();
+  load(0);
+  $('#usefulQ').innerHTML=`<div class="grid g2">${USEFUL.map(u=>`<div class="q"><div class="row" style="justify-content:space-between"><b class="es">${u[0]}</b>${spkBtn(u[0])}</div><div class="muted">${u[1]}</div><div style="margin-top:6px">💬 ${highlight(u[2])} ${spkBtn(u[2])}</div></div>`).join('')}</div>`;
+}
+
+/* ===================== TEST II ===================== */
+let stCur=0;
+function renderT2(){
+  $('#stTabs').innerHTML=STORIES.map((s,i)=>`<button class="${i===0?'on':''}">${S.done['listen'+i]?'✅ ':''}${s.title}</button>`).join('');
+  $('#stTabs').onclick=e=>{const b=e.target.closest('button'); if(!b)return; stCur=$$('#stTabs button').indexOf(b); $$('#stTabs button').forEach(x=>x.classList.toggle('on',x===b)); showStory();};
+  showStory(); renderReading(); initWriting();
+}
+function showStory(){
+  const s=STORIES[stCur]; const box=$('#stBox'); stopSpeak();
+  box.innerHTML=`<div class="player"><button class="bigplay" id="spPlay" aria-label="재생">▶</button><div style="flex:1;min-width:180px"><div class="disp" style="font-size:1.2rem">${s.title}</div><div style="opacity:.85">Narradora/or: ${s.narr} · 2–3번 들어도 OK</div></div>
+    <button class="btn alt sm" id="spSlow">🐢 천천히</button><button class="btn alt sm" id="spStop">■</button></div>
+   <h3 style="margin-top:16px">A. ¿Verdadero o falso?</h3><div id="tfBox"></div>
+   <h3 style="margin-top:16px">B. 과거형으로 답하세요 (Responde en pretérito)</h3><div id="wqBox"></div>
+   <div class="row" style="margin-top:10px"><button class="btn alt sm" id="trBtn">📜 대본 보기 / 숨기기</button></div>
+   <div class="transcript" id="trBox">${LEGEND}<p style="margin-top:8px">${highlight(s.text)}</p></div>`;
+  $('#spPlay').onclick=()=>speak(s.text); $('#spSlow').onclick=()=>speak(s.text,null,0.72); $('#spStop').onclick=stopSpeak;
+  $('#trBtn').onclick=()=>$('#trBox').classList.toggle('on');
+  let ans=0,sc=0;
+  $('#tfBox').innerHTML=s.tf.map((t,k)=>`<div class="q" data-k="${k}"><div class="row" style="justify-content:space-between"><div><b>${k+1}.</b> ${esc(t[0])}</div><div class="tf"><button class="opt" data-v="1">V</button><button class="opt" data-v="0">F</button></div></div><div class="fb"></div></div>`).join('')+'<div class="score hide" id="tfRes"></div>';
+  $('#tfBox').onclick=e=>{const b=e.target.closest('.opt'); if(!b||b.disabled)return; const q=b.closest('.q'), t=s.tf[+q.dataset.k], v=b.dataset.v==='1';
+    $$('.opt',q).forEach(x=>{x.disabled=true; if((x.dataset.v==='1')===t[1])x.classList.add('right');});
+    const fb=$('.fb',q); if(v===t[1]){sc++;fb.className='fb ok';fb.innerHTML='✅ '+esc(t[2]);}else{b.classList.add('wrong');fb.className='fb no';fb.innerHTML=`❌ ${t[1]?'Verdadero':'Falso'} — ${esc(t[2])}`;}
+    if(++ans===s.tf.length){const r=$('#tfRes'); r.classList.remove('hide'); r.textContent=`V/F 점수: ${sc} / ${s.tf.length}`; if(sc>=4){markDone('listen'+stCur); $$('#stTabs button')[stCur].textContent='✅ '+s.title;}}};
+  $('#wqBox').innerHTML=s.wq.map((w,k)=>`<div class="q"><div><b>${k+1}.</b> <span class="es">${esc(w[0])}</span> ${spkBtn(w[0])}</div><textarea rows="2" data-w="${k}" placeholder="Escribe una frase completa en pretérito…" style="margin-top:6px"></textarea><div class="row" style="margin-top:6px"><button class="btn sm" data-wc="${k}">확인</button></div><div class="fb" data-wf="${k}"></div></div>`).join('');
+  $('#wqBox').onclick=e=>{const b=e.target.closest('[data-wc]'); if(!b)return; const k=+b.dataset.wc, w=s.wq[k], txt=$(`[data-w="${k}"]`).value, fb=$(`[data-wf="${k}"]`);
+    if(!txt.trim()){fb.className='fb no';fb.textContent='답을 먼저 써 보세요.';return;}
+    const a=analyze(txt), n=norm(txt), hits=w[1].filter(x=>n.includes(x)).length;
+    let msg=''; if(!a.verbs.length)msg+='⚠️ 과거형 동사가 보이지 않아요. (예: sacó, nadaron) '; if(a.tilde.length)msg+='🟡 tilde 확인: '+a.tilde.join(', ')+' ';
+    const good=a.verbs.length&&hits>=Math.ceil(w[1].length/2);
+    fb.className='fb '+(good?'ok':'no'); fb.innerHTML=(good?'✅ 좋아요! 핵심 내용이 들어 있어요. ':'🔍 핵심 정보를 다시 들어 보세요. ')+msg+`<br>모범 답안: <b>${highlight(w[2])}</b> ${spkBtn(w[2])}`;};
+}
+function renderReading(){
+  const E=EMAIL;
+  $('#readBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden">
+    <div style="background:#f6efe0;padding:10px 14px;font-size:.9rem"><b>De:</b> ${E.from} &nbsp; <b>Para:</b> ${E.to}<br><b>Asunto:</b> ${E.subj}</div>
+    <div style="padding:14px" id="mailTxt">${esc(E.text)}</div></div>
+    <div class="row" style="margin-top:8px"><button class="btn ocean sm" id="mailPlay">🔊 이메일 듣기</button><button class="btn alt sm" id="mailHl">🖍 과거형 표시하기</button></div>
+    <h3 style="margin-top:16px">A. Comprensión</h3><div id="mailMC"></div>
+    <h3 style="margin-top:16px">B. 일어난 순서대로 클릭하세요</h3><div class="grid g2"><div id="mailPool"></div><div class="ord-slot" id="mailSlot"></div></div>
+    <div class="row"><button class="btn sm" id="mailOC">확인</button><button class="btn alt sm" id="mailOR">다시</button></div><div class="fb" id="mailOF"></div>`;
+  $('#mailPlay').onclick=()=>speak(E.text);
+  let hl=false; $('#mailHl').onclick=()=>{hl=!hl; $('#mailTxt').innerHTML=hl?highlight(E.text):esc(E.text);};
+  let mcOk=false, ordOk=false; const chk=()=>{if(mcOk&&ordOk)markDone('read');};
+  const build=()=>renderMC($('#mailMC'),E.mc.map(([q,o,a])=>mcItem(esc(q),o,a)),(s,n)=>{if(s>=4){mcOk=true;chk();}});
+  build(); $('#mailMC').addEventListener('retry',build);
+  const o=makeOrder($('#mailPool'),$('#mailSlot'),$('#mailOF'),E.order,()=>{ordOk=true;chk();});
+  $('#mailOC').onclick=()=>o.check(); $('#mailOR').onclick=()=>o.reset();
+}
+let wrI=0;
+function initWriting(){
+  const set=()=>{const p=WR_PROMPTS[wrI]; $('#wrTag').textContent=p[0]; $('#wrPrompt').innerHTML=esc(p[1])+' '+spkBtn(p[1]); $('#wrOut').innerHTML='';};
+  $('#wrNew').onclick=()=>{wrI=(wrI+1)%WR_PROMPTS.length; set();};
+  $('#wrModel').onclick=()=>{const m=WR_PROMPTS[wrI][2]; $('#wrOut').innerHTML=`<div class="callout green"><b>모범 답안</b> ${spkBtn(m)}<p>${highlight(m)}</p>${LEGEND}</div>`;};
+  $('#wrCheck').onclick=()=>{const t=$('#wrText').value; if(t.trim().length<10){$('#wrOut').innerHTML='<div class="fb no">조금 더 써 보세요!</div>';return;}
+    const a=analyze(t);
+    const m=(l,v,g)=>`<div class="meter ${v>=g?'full':''}"><div class="lbl"><span>${l}</span><b>${v} / ${g}</b></div><div class="prog"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`;
+    const ok=a.verbs.length>=5&&a.conn.length>=3&&a.time.length>=1&&a.vocab.length>=3;
+    const tips=[]; if(a.verbs.length<5)tips.push('과거형 동사를 더 써 보세요: fui, hice, vi, comí, saqué…');
+    if(!a.per.yo)tips.push('yo 형태(-é / -í / fui, hice)를 넣어 보세요.'); if(!a.per.ter)tips.push('다른 사람(él/ella/ellos: -ó, -ió, -aron)도 이야기해 보세요.'); if(!a.per.nos)tips.push('nosotros(-amos / -imos)도 써 보세요.');
+    if(a.conn.length<3)tips.push('연결어 추가: primero, luego, después, por último, porque, por eso, además');
+    if(!a.time.length)tips.push('시간 표현 추가: el fin de semana pasado, ayer, al día siguiente…');
+    if(a.tilde.length)tips.push('🟡 tilde 확인: '+a.tilde.join(', '));
+    $('#wrOut').innerHTML=`<div class="grid g2"><div>${m('과거형 동사',a.verbs.length,5)}${m('연결어',a.conn.length,3)}${m('시간 표현',a.time.length,1)}${m('단원 어휘',a.vocab.length,3)}</div>
+     <div class="callout ${ok?'green':''}">${ok?'🎉 <b>목표 달성!</b> 시험 수준의 답안이에요.':'<b>이렇게 고쳐 보세요</b>'}<ul style="margin:6px 0 0;padding-left:1.1em">${tips.map(x=>`<li>${x}</li>`).join('')||'<li>완벽해요! 모범 답안과도 비교해 보세요.</li>'}</ul></div></div>
+     <div class="q" style="margin-top:10px">${LEGEND}<p style="margin-top:6px">${highlight(t)}</p></div>`;
+    if(ok)markDone('write');};
+  set();
+}
+
+/* ===================== TEST III ===================== */
+const PH=SLIDES.map(()=>[]);
+function goStep(n){ $$('#spSteps button').forEach(b=>b.classList.toggle('on',+b.dataset.st===n)); [1,2,3,4].forEach(i=>$('#st'+i).classList.toggle('hide',i!==n)); if(n===2)updChecker(); stopSpeak(); }
+window.goStep=goStep;
+function renderT3(){
+  $('#spSteps').onclick=e=>{const b=e.target.closest('button'); if(b)goStep(+b.dataset.st);};
+  $('#tripOpts').innerHTML=TRIP_OPTS.map(([e,t])=>`<button data-t="${t}" class="${S.sp.trip===t?'on':''}"><span class="e">${e}</span>${t}</button>`).join('');
+  $('#tripOpts').onclick=e=>{const b=e.target.closest('button'); if(!b)return; S.sp.trip=b.dataset.t; $$('#tripOpts button').forEach(x=>x.classList.toggle('on',x===b));
+    if(!S.sp.title){S.sp.title='Mi viaje más especial: '+b.dataset.t; $('#tripTitle').value=S.sp.title;} save();};
+  $('#tripTitle').value=S.sp.title||''; $('#tripTitle').oninput=e=>{S.sp.title=e.target.value; save();};
+  $('#loadEx').onclick=()=>{ if(S.sp.slides.some(s=>s.kw||s.sc)&&!confirm('지금 쓴 내용을 예시로 바꿀까요?'))return;
+    S.sp.title=EXAMPLE.title; S.sp.trip='otro país'; S.sp.slides=EXAMPLE.slides.map(([kw,sc])=>({kw,sc})); save(); $('#tripTitle').value=S.sp.title; buildSlides(); goStep(2);};
+  const exAll=EXAMPLE.slides.map(s=>s[1]).join(' ');
+  $('#exText').innerHTML=LEGEND+EXAMPLE.slides.map((s,i)=>`<div class="q"><span class="pill lava">Diapositiva ${i+1}</span> <span class="muted">키워드: ${esc(s[0])}</span><p style="margin:6px 0 0">${highlight(s[1])} ${spkBtn(s[1])}</p></div>`).join('');
+  $('#exPlay').onclick=()=>speak(exAll); $('#exStop').onclick=stopSpeak;
+  buildSlides();
+  $('#dlTxt').onclick=dlScript; $('#dlPPT').onclick=makePPT;
+  $('#clrAll').onclick=()=>{if(!confirm('슬라이드 내용을 모두 지울까요?'))return; S.sp.slides=SLIDES.map(()=>({kw:'',sc:''})); PH.forEach(a=>a.length=0); save(); buildSlides();};
+  $('#qBank').innerHTML=`<div class="grid g2">${QBANK.map(q=>`<div class="q"><div class="row" style="justify-content:space-between"><b class="es">${q[0]}</b>${spkBtn(q[0])}</div><div class="muted">${q[1]}</div><div style="margin-top:4px">💬 ${esc(q[2])}</div></div>`).join('')}</div>`;
+  $('#startReh').onclick=()=>startStage(false); $('#onlyQ').onclick=()=>startStage(true);
+  renderRubric();
+}
+function buildSlides(){
+  $('#slides').innerHTML=SLIDES.map((s,i)=>`<div class="slide-card" data-s="${i}">
+    <div class="hd"><span class="num">${i+1}</span><div><b>${s.h}</b><div class="qhint">${s.ko} · ${s.q}</div></div></div>
+    <label class="muted">🖼 슬라이드 키워드 (문단 X, 키워드만!)</label>
+    <input type="text" data-kw="${i}" value="${esc(S.sp.slides[i].kw)}" placeholder="${esc(s.kw)}">
+    <div class="warn" data-kww="${i}"></div>
+    <div class="photos" data-ph="${i}"></div>
+    <label class="filelbl">📷 사진 추가<input type="file" accept="image/*" multiple data-file="${i}"></label>
+    <div style="margin-top:10px"><label class="muted">🗣 말할 내용 (발표자 노트 — 외워서 말하기!)</label>
+    <div class="starters">${s.st.map(t=>`<button type="button" data-st-i="${i}" data-st-t="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>
+    <textarea rows="3" data-sc="${i}" placeholder="여기에 이 슬라이드에서 말할 문장을 쓰세요…">${esc(S.sp.slides[i].sc)}</textarea></div></div>`).join('')+`<div class="acc" style="justify-content:flex-start">${accBar()}</div>`;
+  $('#slides').oninput=e=>{const t=e.target;
+    if(t.dataset.kw!==undefined){S.sp.slides[+t.dataset.kw].kw=t.value;} else if(t.dataset.sc!==undefined){S.sp.slides[+t.dataset.sc].sc=t.value;} else return; save(); updChecker();};
+  $('#slides').onclick=e=>{const b=e.target.closest('[data-st-i]'); if(b){const i=+b.dataset.stI, ta=$(`[data-sc="${i}"]`); ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+b.dataset.stT; S.sp.slides[i].sc=ta.value; save(); updChecker(); ta.focus(); ta.selectionStart=ta.selectionEnd=ta.value.length;}
+    const x=e.target.closest('[data-rm]'); if(x){const [i,k]=x.dataset.rm.split(',').map(Number); PH[i].splice(k,1); drawPh(i); updChecker();}};
+  $('#slides').onchange=e=>{const f=e.target.closest('[data-file]'); if(!f)return; const i=+f.dataset.file;
+    [...f.files].slice(0,4).forEach(file=>{const rd=new FileReader(); rd.onload=()=>shrink(rd.result,1600,(u,w,h)=>{if(PH[i].length<4)PH[i].push({u,w:w||4,h:h||3}); drawPh(i); updChecker();}); rd.readAsDataURL(file);}); f.value='';};
+  SLIDES.forEach((_,i)=>drawPh(i)); updChecker();
+}
+function shrink(src,max,cb){const im=new Image(); im.onload=()=>{const r=Math.min(1,max/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*r); c.height=Math.round(im.height*r); c.getContext('2d').drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',.85),c.width,c.height);}; im.onerror=()=>cb(src,4,3); im.src=src;}
+function drawPh(i){const el=$(`[data-ph="${i}"]`); if(el)el.innerHTML=PH[i].map((p,k)=>`<div class="ph"><img src="${p.u}" alt="사진 ${k+1}"><button data-rm="${i},${k}" aria-label="삭제">✕</button></div>`).join('');}
+function allScript(){return S.sp.slides.map(s=>s.sc).join(' ');}
+function updChecker(){
+  const a=analyze(allScript()); const sl=S.sp.slides;
+  sl.forEach((s,i)=>{const w=$(`[data-kww="${i}"]`); if(!w)return; const n=(s.kw.match(/\S+/g)||[]).length; w.textContent=n>12?`⚠️ 키워드가 ${n}단어예요. 문단 말고 핵심 단어만!`:''; });
+  const filled=sl.filter(s=>s.kw.trim()).length, photos=PH.filter(p=>p.length).length;
+  const secs=Math.round(a.words/105*60), mm=Math.floor(secs/60), ss=String(secs%60).padStart(2,'0');
+  const m=(l,v,g)=>`<div class="meter ${v>=g?'full':''}"><div class="lbl"><span>${l}</span><b>${v} / ${g}</b></div><div class="prog"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`;
+  const ck=(ok,l)=>`<div class="${ok?'ok':''}"><span class="b">${ok?'✓':''}</span><span>${l}</span></div>`;
+  const okAll=a.verbs.length>=8&&a.irr.length>=3&&a.per.yo&&a.per.ter&&a.per.nos&&a.vocab.length>=5&&filled===6;
+  $('#checker').innerHTML=`<h3>✅ Step 3 · 자동 체크</h3>
+   ${m('과거형 동사 (종류)',a.verbs.length,8)}${m('불규칙 동사',a.irr.length,3)}${m('여행·자연 어휘',a.vocab.length,5)}${m('키워드 채운 슬라이드',filled,6)}
+   <div class="clist">${ck(a.verbs.length>=8,'과거형 동사 8개 이상')}${ck(a.irr.length>=3,'불규칙 동사 3개 이상 (tuve, hice, fui…)')}
+   ${ck(a.per.yo&&a.per.ter&&a.per.nos,`인칭: ${a.per.yo?'✔':'✘'} yo · ${a.per.ter?'✔':'✘'} él/ella/ellos · ${a.per.nos?'✔':'✘'} nosotros`)}
+   ${ck(a.vocab.length>=5,'여행·자연 어휘 5개 이상')}${ck(S.sp.spoke2,'읽지 않고 2분 말하기 (리허설에서 확인)')}</div>
+   <p class="muted" style="margin:8px 0 4px">⏱ 원고 예상 길이: 약 <b>${mm}:${ss}</b> (${a.words}단어) ${secs<100?'— 조금 더 길게!':secs>150?'— 2분을 넘을 수 있어요':'— 딱 좋아요'}</p>
+   <p class="muted" style="margin:0">📷 사진 있는 슬라이드: ${photos} / 6</p>
+   <div class="found">${a.verbs.map(v=>`<span class="${a.irr.includes(v)?'i':''}">${v}</span>`).join('')}</div>
+   ${a.tilde.length?`<p class="warn" style="margin-top:8px">🟡 tilde 확인: ${a.tilde.join(', ')}</p>`:''}
+   ${okAll?'<div class="callout green" style="margin-top:10px">🎉 체크리스트 통과! 이제 PPT를 만들고 리허설하세요.</div>':''}`;
+  if(okAll)markDone('slides');
+}
+function dlScript(){
+  const t=[(S.sp.title||'Mi viaje más especial'),''].concat(S.sp.slides.map((s,i)=>`[Diapositiva ${i+1} · ${SLIDES[i].h}]\nPalabras clave: ${s.kw}\n${s.sc}\n`)).join('\n');
+  const b=new Blob([t],{type:'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='mi_viaje_guion.txt'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function makePPT(){
+  if(typeof PptxGenJS==='undefined'){alert('PowerPoint 도구를 불러오는 중이에요. 잠시 후 다시 눌러 주세요.');return;}
+  const p=new PptxGenJS(); p.layout='LAYOUT_WIDE'; p.title=S.sp.title||'Mi viaje más especial';
+  const C=['0F4C3A','0E7C8C','16654D','B4431A','1D7A45','0B5D69'];
+  S.sp.slides.forEach((s,i)=>{const sl=p.addSlide(); sl.background={color:C[i]};
+    const imgs=PH[i];
+    if(i===0){sl.addText(S.sp.title||'Mi viaje más especial',{x:.6,y:imgs.length?.4:2.4,w:12.1,h:1.3,fontSize:40,bold:true,color:'FFFFFF',fontFace:'Arial'});
+      if(s.kw)sl.addText(s.kw,{x:.6,y:imgs.length?1.6:3.7,w:12.1,h:.7,fontSize:24,color:'F4B63F',fontFace:'Arial'});}
+    else{sl.addText(SLIDES[i].h,{x:.6,y:.35,w:12.1,h:.9,fontSize:32,bold:true,color:'FFFFFF',fontFace:'Arial'});
+      sl.addText(s.kw||'',{x:.6,y:1.2,w:12.1,h:.7,fontSize:24,bold:true,color:'F4B63F',fontFace:'Arial'});}
+    if(imgs.length){const top=i===0?2.5:2.1, H=7.5-top-.4, gap=.25, W=(12.1-gap*(imgs.length-1))/imgs.length;
+      imgs.forEach((p,k)=>{const sc=Math.min(W/p.w,H/p.h), dw=p.w*sc, dh=p.h*sc; sl.addImage({data:p.u,x:.6+k*(W+gap)+(W-dw)/2,y:top+(H-dh)/2,w:dw,h:dh});});}
+    else sl.addText('📷 (aquí va mi foto)',{x:.6,y:3,w:12.1,h:2,fontSize:20,color:'BFE6D5',align:'center',italic:true});
+    if(s.sc)sl.addNotes(s.sc);});
+  p.writeFile({fileName:'Mi_viaje_mas_especial.pptx'});
+}
+
+/* ---------- Rehearsal stage ---------- */
+let stg={i:0,phase:'slides',t0:0,timer:null,rec:null,recOn:false,trans:'',qs:[],qi:0,qT:0,spoke:0};
+function fmt(s){const n=Math.abs(s);return (s<0?'+':'')+Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');}
+function startStage(onlyQ){
+  stg={i:0,phase:onlyQ?'q':'slides',t0:Date.now(),timer:null,rec:null,recOn:false,trans:'',qs:shuffle(QBANK).slice(0,2),qi:0,qT:0,spoke:0,onlyQ};
+  $('#stage').classList.add('on'); document.body.style.overflow='hidden';
+  if($('#useMic').checked)startRec();
+  if(onlyQ)startQ(); else {drawStage(); stg.timer=setInterval(tick,250);}
+}
+function tick(){ if(stg.phase==='slides'){const left=120-(Date.now()-stg.t0)/1000; const el=$('#stTimer'); el.textContent=fmt(left); el.classList.toggle('over',left<0);}
+  else if(stg.phase==='q'){const left=30-(Date.now()-stg.qT)/1000; $('#stTimer').textContent=fmt(Math.min(30,Math.max(0,left))); if(left<=0)nextQ();}}
+function drawStage(){
+  const s=S.sp.slides[stg.i], imgs=PH[stg.i];
+  $('#stTitle').textContent=`Diapositiva ${stg.i+1} / 6 · ${SLIDES[stg.i].ko}`;
+  $('#stSlide').innerHTML=`<div class="sl"><h2>${stg.i===0?esc(S.sp.title||'Mi viaje más especial'):SLIDES[stg.i].h}</h2><div class="kw">${esc(s.kw||'')}</div>${imgs.length?`<div class="imgs">${imgs.map(p=>`<img src="${p.u}" alt="">`).join('')}</div>`:''}</div>`;
+  $('#stBot').innerHTML=`<button class="btn alt" id="sgPrev" ${stg.i===0?'disabled':''}>◀</button>${stg.i<5?'<button class="btn" id="sgNext">다음 ▶</button>':'<button class="btn lava" id="sgEnd">발표 끝 → 깜짝 질문 ❓</button>'}<button class="btn alt sm" id="sgHint">💡 내 메모 잠깐 보기</button>`;
+  $('#sgPrev').onclick=()=>{stg.i--;drawStage();}; if($('#sgNext'))$('#sgNext').onclick=()=>{stg.i++;drawStage();}; if($('#sgEnd'))$('#sgEnd').onclick=startQ;
+  $('#sgHint').onclick=()=>{const l=$('#stLive'); l.textContent=s.sc||'(메모 없음)'; setTimeout(()=>{if(l.textContent===(s.sc||'(메모 없음)'))l.textContent=stg.recOn?'🎙️ 듣는 중…':'';},3000);};
+}
+function startQ(){
+  if(stg.phase==='slides')stg.spoke=(Date.now()-stg.t0)/1000;
+  stg.phase='q'; stg.qi=0; if(!stg.timer)stg.timer=setInterval(tick,250); askQ();
+}
+function askQ(){
+  const q=stg.qs[stg.qi];
+  $('#stTitle').textContent=`❓ Pregunta sorpresa ${stg.qi+1} / 2 · 30초`;
+  $('#stSlide').innerHTML=`<div class="qbox"><div class="muted" style="color:#bfe6d5">선생님 질문을 듣고 과거형으로 답하세요</div><div class="qq">${esc(q[0])}</div><div style="color:#bfe6d5">${esc(q[1])}</div><div class="hide" id="qHint" style="margin-top:12px;color:var(--sun)">💡 ${esc(q[2])}</div></div>`;
+  $('#stBot').innerHTML=`<button class="btn alt sm" id="qRep">🔁 다시 듣기</button><button class="btn alt sm" id="qHintB">💡 힌트</button><button class="btn" id="qNext">${stg.qi<1?'다음 질문 ▶':'끝내기 ✓'}</button>`;
+  $('#qRep').onclick=()=>sayQ(q[0]); $('#qHintB').onclick=()=>$('#qHint').classList.remove('hide'); $('#qNext').onclick=nextQ;
+  stg.qT=Date.now()+2500; sayQ(q[0]);
+}
+function sayQ(t){ const wasOn=stg.recOn; if(wasOn)pauseRec(); speak(t,()=>{stg.qT=Date.now(); if(wasOn)resumeRec();},0.9); }
+function nextQ(){ if(stg.phase!=='q')return; if(stg.qi<1){stg.qi++;askQ();} else endStage(true); }
+function endStage(finished){
+  clearInterval(stg.timer); stg.timer=null; stg.phase='end'; stopSpeak(); stopRec();
+  $('#stage').classList.remove('on'); document.body.style.overflow=''; $('#stLive').textContent='';
+  if(!finished)return;
+  const sec=Math.round(stg.spoke); let html='';
+  if(!stg.onlyQ){
+    const ok=sec>=105; if(ok){S.sp.spoke2=true;save();}
+    html+=`<div class="callout ${ok?'green':'red'}">⏱ 발표 시간: <b>${fmt(sec)}</b> — ${sec<105?'2분에 조금 모자라요. 슬라이드마다 1–2문장씩 더 말해 보세요.':sec>150?'2분을 넘었어요. 핵심만 남겨 보세요.':'딱 좋아요! 👏'}</div>`;
+  }
+  html+=`<div class="q"><b>이번 깜짝 질문</b><ul>${stg.qs.map(q=>`<li><span class="es">${esc(q[0])}</span> → 예: ${esc(q[2])}</li>`).join('')}</ul></div>`;
+  if(stg.trans.trim()){const a=analyze(stg.trans);
+    html+=`<div class="q"><b>🎙️ 받아쓴 내 말</b> <span class="muted">(음성 인식 결과라 정확하지 않을 수 있어요)</span><p>${highlight(stg.trans)}</p>
+    <div class="muted">과거형 ${a.verbs.length}개 · 불규칙 ${a.irr.length}개 · 어휘 ${a.vocab.length}개 · ${a.words}단어${sec?` · 분당 ${Math.round(a.words/Math.max(sec,1)*60)}단어`:''}</div></div>`;}
+  $('#rehResult').innerHTML=html; markDone('reh'); updChecker();
+}
+$('#stClose').onclick=()=>endStage(stg.phase==='q');
+document.addEventListener('keydown',e=>{ if(!$('#stage').classList.contains('on'))return;
+  if(e.key==='Escape')endStage(false);
+  if(stg.phase==='slides'){ if(e.key==='ArrowRight'&&stg.i<5){stg.i++;drawStage();} if(e.key==='ArrowLeft'&&stg.i>0){stg.i--;drawStage();} }});
+function startRec(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$('#stLive').textContent='이 브라우저는 음성 받아쓰기를 지원하지 않아요 (Chrome 권장).';return;}
+  const r=new SR(); r.lang='es-ES'; r.continuous=true; r.interimResults=true;
+  r.onresult=ev=>{let interim=''; for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript; if(ev.results[i].isFinal)stg.trans+=t+' '; else interim+=t;}
+    $('#stLive').textContent='🎙️ '+(interim||stg.trans.split(' ').slice(-14).join(' '));};
+  r.onend=()=>{ if(stg.recOn&&!stg.recPaused){try{r.start();}catch(e){}} };
+  r.onerror=e=>{ if(e.error==='not-allowed'){stg.recOn=false;$('#stLive').textContent='마이크 권한이 필요해요.';} };
+  stg.rec=r; stg.recOn=true; stg.recPaused=false; try{r.start(); $('#stLive').textContent='🎙️ 듣는 중…';}catch(e){}
+}
+function pauseRec(){ if(stg.rec){stg.recPaused=true; try{stg.rec.stop();}catch(e){}} }
+function resumeRec(){ if(stg.rec&&stg.recOn){stg.recPaused=false; try{stg.rec.start();}catch(e){}} }
+function stopRec(){ if(stg.rec){stg.recOn=false; try{stg.rec.stop();}catch(e){} stg.rec=null;} }
+
+/* ---------- Rubric ---------- */
+function renderRubric(){
+  $('#rubric').innerHTML=`<tr><th>기준</th><th>4 · Excelente</th><th>3 · Bueno</th><th>2 · En desarrollo</th><th>1 · Inicial</th></tr>`+
+    RUBRIC.map(([c,lv],r)=>`<tr><td><b>${c}</b></td>${lv.map((d,k)=>`<td><button data-r="${r}" data-p="${4-k}" class="${S.rub[r]===4-k?'on':''}">${d}</button></td>`).join('')}</tr>`).join('');
+  $('#rubric').onclick=e=>{const b=e.target.closest('button'); if(!b)return; S.rub[b.dataset.r]=+b.dataset.p; save(); renderRubric();};
+  const vals=RUBRIC.map((_,r)=>S.rub[r]||0), tot=vals.reduce((a,b)=>a+b,0);
+  $('#rubScore').textContent=`${tot} / 20`;
+  if(vals.every(v=>v)){markDone('rubric'); const low=vals.indexOf(Math.min(...vals));
+    const tips=['Step 2의 6개 슬라이드 질문에 모두 답했는지 확인하세요.','동사 트레이닝(⚙️ Pretérito)에서 불규칙 동사를 더 연습하세요.','🇪🇨 Ecuador·📚 Vocabulario에서 단어를 골라 원고에 넣으세요.','리허설 모드로 소리 내어 3번 이상 연습하세요. 메모 보기는 최소로!','슬라이드에서 문단을 지우고 키워드와 내 사진만 남기세요.'];
+    $('#rubTip').textContent=Math.min(...vals)===4?'🎉 모든 항목 최고점! 그대로 유지하세요.':'💡 가장 약한 부분: '+RUBRIC[low][0]+' → '+tips[low];}
+  else $('#rubTip').textContent='5개 항목을 모두 골라 주세요.';
+}
+
+/* ===================== SIMULACRO ===================== */
+function simStart(){
+  const items=[];
+  const vs=shuffle(VERBS.filter(v=>v[0]!=='haber')).slice(0,6);
+  vs.forEach(v=>{const f=conj(v[0]); let i; do{i=Math.floor(Math.random()*5);}while(!f[i]);
+    const wrong=new Set(f.filter((x,k)=>x&&k!==i));
+    if(v[2]==='sp'&&i===0)wrong.add(v[0].slice(0,-2)+'é');
+    if(v[2]==='irr'&&i===0)wrong.add(v[0].slice(0,-2)+(v[0].endsWith('ar')?'é':'í'));
+    if(v[2]==='irr'&&i===2)wrong.add(f[0].slice(0,-1)+'ó');
+    if(v[2]==='y'&&i===2)wrong.add(v[0].slice(0,-2)+'ió');
+    const ds=shuffle([...wrong].filter(x=>x!==f[i])).slice(0,3);
+    const subj=pick(SUBJ[i]);
+    items.push(mcItem(`${pick(TIMEX)}, <b>${subj}</b> _____ (${v[0]}).`,[f[i],...ds],0,TIPS[v[2]]));});
+  shuffle(ALLVOC).slice(0,4).forEach(w=>{const ds=shuffle(ALLVOC.filter(x=>x.es!==w.es&&x.c===w.c)).slice(0,3); items.push(mcItem(`“${esc(w.ko)}”는 스페인어로?`,[w.es,...ds.map(x=>x.es)],0,'',w.es));});
+  shuffle(CONN_Q).slice(0,3).forEach(([q,a,o])=>items.push(mcItem(esc(q).replace('___','<b style="color:var(--lava)">_____</b>'),o,o.indexOf(a))));
+  shuffle(REGION_Q).slice(0,2).forEach(([q,a])=>items.push(mcItem('¿Qué región es? — '+esc(q),REGIONS.map(r=>r.name),REGIONS.findIndex(r=>r.id===a))));
+  renderMC($('#simBox'),shuffle(items),(s,n)=>{if(s/n>=.8)markDone('sim');});
+}
+$('#simStart').onclick=simStart;
+$('#simBox').addEventListener('retry',simStart);
+
+/* ===================== INIT ===================== */
+$('#voiceSel').onchange=e=>{VOICE=VOICES[+e.target.value]||null; try{localStorage.setItem(KEY+'_voice',VOICE?VOICE.name:'');}catch(x){} speak('¡Hola! Vamos a explorar Ecuador.');};
+$('#rate').oninput=e=>{RATE=+e.target.value; $('#rateV').textContent=RATE.toFixed(2);};
+renderTodo(); renderRegions(); renderVocab(); renderGram(); renderConn(); renderT2(); renderT3(); simStart();
+go((location.hash||'#home').slice(1),true);
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+</script>
+</body>
+</html>
